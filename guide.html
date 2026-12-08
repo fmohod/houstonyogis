@@ -37,6 +37,66 @@
     .prof-support p { font-family: var(--font-meta); color: #CBD6C2; margin: 0 auto 22px; max-width: 46ch; }
     .prof-back { text-align: center; margin-top: 34px; font-family: var(--font-meta); font-size: 0.85rem; }
     .prof-back a { color: var(--color-accent); }
+    /* ── FEATURE LAYOUT (2026-12-07): used only when a guide has a hero photo (g.hero).
+          A guide without one renders exactly as before; nothing above is changed.
+          Optional second and third pictures sit beside the hero file: portrait.jpg and
+          movement.jpg in the same folder. A missing one removes its own frame. ── */
+    .has-feature main { max-width: none; padding: 0 0 100px; }
+    .has-feature .page-wrap { max-width: none; padding: 0 !important; }
+    .has-feature .prof { max-width: none; }
+    .gf-in { max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+
+    .gf-hero { position: relative; overflow: hidden; background: var(--color-dark);
+      height: min(88vh, 920px); height: min(88svh, 920px); min-height: 520px; display: flex; align-items: flex-end; }
+    .gf-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 46% 32%;
+      animation: gf-settle 16s cubic-bezier(.2,.6,.2,1) both; }
+    @keyframes gf-settle { from { transform: scale(1.06); } to { transform: scale(1); } }
+    .gf-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(to top, var(--color-bg) 0%, rgba(10,14,11,.86) 16%, rgba(10,14,11,.25) 46%, rgba(10,14,11,0) 64%),
+        linear-gradient(to right, rgba(10,14,11,.62) 0%, rgba(10,14,11,0) 52%); }
+    .gf-hero-text { position: relative; z-index: 1; width: 100%; padding-bottom: clamp(30px, 6vh, 64px); }
+    .gf-kicker { font-family: var(--font-meta); font-size: .76rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--color-accent); margin: 0 0 14px; }
+    .gf-name { font-family: var(--font-display); font-style: italic; font-weight: 500; color: #fff; margin: 0;
+      font-size: clamp(3.4rem, 9.4vw, 7.4rem); line-height: .92; letter-spacing: -.015em; text-shadow: 0 2px 40px rgba(0,0,0,.45); }
+    .gf-name span { display: block; }
+    .gf-desc { font-family: var(--font-display); font-weight: 400; color: var(--color-primary); font-size: clamp(1.2rem, 2.6vw, 1.75rem); line-height: 1.3; margin: 20px 0 0; }
+    .gf-place { font-family: var(--font-meta); font-size: 1rem; letter-spacing: .03em; color: var(--color-text-soft); margin: 8px 0 0; }
+
+    .gf-story { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 72px); align-items: start; padding-top: clamp(40px, 7vw, 84px); }
+    .gf-story:not(:has(figure)) { grid-template-columns: minmax(0, 760px); justify-content: center; }
+    .gf-lede { font-family: var(--font-display); font-weight: 400; color: var(--color-primary); font-size: clamp(1.45rem, 2.7vw, 2.05rem); line-height: 1.38; margin: 0 0 30px; text-wrap: pretty; }
+    .gf-lede::first-letter { font-style: italic; color: var(--color-accent); font-size: 1.5em; line-height: 1; padding-right: .04em; }
+    .gf-body p { font-family: var(--font-body); font-size: 1.16rem; line-height: 1.85; color: var(--color-text); margin: 0 0 22px; }
+    .gf-portrait { margin: 0; position: sticky; top: calc(var(--bar-h) + 28px); }
+    .gf-portrait img, .gf-move-pic img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .gf-portrait::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent); border-radius: 4px; z-index: -1; }
+
+    .gf-move { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding-top: clamp(56px, 9vw, 120px); }
+    .gf-move:not(:has(figure)) { grid-template-columns: minmax(0, 760px); justify-content: center; }
+    .gf-move-pic { margin: 0; }
+    .gf-eyebrow { font-family: var(--font-meta); font-size: .76rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--color-accent); margin: 0 0 18px; }
+    .gf-lines { list-style: none; margin: 0; padding: 0; }
+    .gf-lines li { font-family: var(--font-display); font-style: italic; font-weight: 500; color: var(--color-primary);
+      font-size: clamp(2rem, 5.2vw, 3.7rem); line-height: 1.08; padding: 12px 0; border-bottom: 1px solid var(--color-rule); }
+    .gf-lines li:last-child { border-bottom: 0; }
+    .gf-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .gf-teaches { font-family: var(--font-meta); font-size: .95rem; color: var(--color-text-soft); margin: 22px 0 0; line-height: 1.6; }
+
+    .gf-classes { max-width: 760px; margin: 0 auto; padding-top: clamp(50px, 8vw, 96px); }
+    .gf-classes h2 { font-family: var(--font-display); font-weight: 500; color: var(--color-primary); font-size: 1.9rem; margin: 0 0 6px; }
+    .gf-tail { max-width: 760px; margin: 0 auto; }
+    .gf-tail .prof-back { margin-top: 56px; font-size: 1rem; }
+
+    @media (max-width: 800px) {
+      .gf-hero { height: 84vh; height: 84svh; }
+      .gf-hero-img { object-position: 47% 30%; }
+      .gf-story, .gf-move { grid-template-columns: minmax(0, 1fr); }
+      .gf-portrait { position: relative; top: 0; max-width: 440px; margin-right: 18px; }
+      .gf-move-pic { max-width: 440px; }
+    }
+    @media (min-width: 801px) { .gf-hero-img { width: 118%; max-width: none; left: 0; right: auto; object-position: 50% 30%; } }
+    @media (prefers-reduced-motion: reduce) { .gf-hero-img { animation: none; } }
   </style>
 </head>
 <body>
@@ -130,7 +190,71 @@
 
       document.title = g.name + ' | Houston Yogis';
 
-      var html =
+      // FEATURE LAYOUT: only for a guide with a hero photo. Everything it shows comes from
+      // the same fields the plain layout uses; the two extra pictures are optional files
+      // beside the hero (portrait.jpg, movement.jpg) and remove themselves when absent.
+      function featureHtml(){
+        var dir = String(g.hero).replace(/[^\/]*$/, '');
+        var words = (g.name||'').split(/\s+/);
+        var nameHtml = '<span>'+esc(words[0])+'</span>' + (words.length>1 ? '<span>'+esc(words.slice(1).join(' '))+'</span>' : '');
+        var paras = String(g.bio||'').split(/\n{2,}/).filter(Boolean);
+        var lede = paras.length ? '<p class="gf-lede">'+esc(paras[0])+'</p>' : '';
+        var rest = paras.slice(1).map(function(p){ return '<p>'+esc(p)+'</p>'; }).join('');
+        var small = { and:1, of:1, the:1, 'in':1, 'for':1, to:1, a:1, on:1, 'with':1 };
+        var title = function(f){ return String(f).split(' ').map(function(w,i){ return (i>0 && small[w]) ? w : w.charAt(0).toUpperCase()+w.slice(1); }).join(' '); };
+        var lines = (g.focus||[]).map(function(f){ return '<li>'+esc(title(f))+'</li>'; }).join('');
+        var btnNames = { website:'Classes and links', instagram:'Follow on Instagram', ig:'Follow on Instagram', tiktok:'TikTok', facebook:'Facebook', youtube:'YouTube', email:'Email' };
+        var order = ['instagram','ig','website'];
+        var keys = Object.keys(g.links||{}).sort(function(a,b){ var x=order.indexOf(a), y=order.indexOf(b); return (x<0?9:x)-(y<0?9:y); });
+        var btns = keys.map(function(k, i){
+          var url = g.links[k]; if(!url) return '';
+          return '<a class="cta-button '+(i===0?'solid':'on-dark')+'" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(btnNames[k]||k)+'</a>';
+        }).filter(Boolean).join('');
+        var pic = function(file, cls, alt){
+          return '<figure class="'+cls+'"><img src="'+esc(dir+file)+'" alt="'+esc(alt)+'" loading="lazy" onerror="this.parentNode.remove()"></figure>';
+        };
+        return '' +
+          '<section class="gf-hero">' +
+            '<img class="gf-hero-img" src="'+esc(g.hero)+'" alt="'+esc(g.name)+'">' +
+            '<div class="gf-hero-text"><div class="gf-in">' +
+              '<p class="gf-kicker">Houston Yogis Guide</p>' +
+              '<h1 class="gf-name">'+nameHtml+'</h1>' +
+              (g.descriptor ? '<p class="gf-desc">'+esc(g.descriptor)+'</p>' : '') +
+              (meta.length ? '<p class="gf-place">'+meta.join(' &middot; ')+'</p>' : '') +
+            '</div></div>' +
+          '</section>' +
+          '<div class="gf-in">' +
+            '<section class="gf-story">' +
+              '<div class="gf-body">'+lede+rest+'</div>' +
+              pic('portrait.jpg', 'gf-portrait', g.name) +
+            '</section>' +
+            '<section class="gf-move">' +
+              pic('movement.jpg', 'gf-move-pic', g.name + ' in movement') +
+              '<div>' +
+                (lines ? '<p class="gf-eyebrow">The practice</p><ul class="gf-lines">'+lines+'</ul>' : '') +
+                (btns ? '<div class="gf-links">'+btns+'</div>' : '') +
+                ((g.venues||[]).length ? '<p class="gf-teaches">Teaches at '+g.venues.map(esc).join(' &middot; ')+'</p>' : '') +
+              '</div>' +
+            '</section>' +
+            (next ?
+              '<section class="gf-classes">' +
+                '<p class="gf-eyebrow">On the calendar</p><h2>Upcoming classes</h2>' +
+                '<ul class="prof-sessions">'+next+'</ul>' +
+                '<p class="prof-cal"><a href="calendar.html">See the full calendar &rarr;</a></p>' +
+              '</section>' : '') +
+            '<div class="gf-tail">' +
+              '<div class="prof-support" id="support">' +
+                '<h3>Support '+esc(words[0])+'</h3>' +
+                '<p>Give what feels right toward '+esc(words[0])+'’s teaching — tap an amount, donate securely by card.</p>' +
+                '<a class="cta-button on-dark" id="support-link" href="#">Support this teacher</a>' +
+              '</div>' +
+              '<p class="prof-back"><a href="guides.html">&larr; All Houston Yogis teachers</a></p>' +
+            '</div>' +
+          '</div>';
+      }
+      if (g.hero) document.body.classList.add('has-feature');
+
+      var html = g.hero ? featureHtml() :
         '<div class="prof-hero">' +
           '<div class="prof-avatar" style="background:'+accent+';">'+avatar+'</div>' +
           '<h1 class="prof-name">'+esc(g.name)+'</h1>' +
