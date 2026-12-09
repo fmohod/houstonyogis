@@ -208,6 +208,8 @@
                    || doc.querySelector('p')?.textContent?.trim().slice(0, 140) + '…'
                    || '';
         const date  = doc.querySelector('meta[name="date"]')?.content || '';
+        // An article may name its own button text (a teaser says "Read the Preview"); default below.
+        const cta   = doc.querySelector('meta[name="hy:cta"]')?.content?.trim() || '';
 
         let thumb = null;
         try {
@@ -221,7 +223,7 @@
           } catch {}
         }
 
-        return { folder, title, desc, date, thumb, url };
+        return { folder, title, desc, date, thumb, url, cta };
       } catch {
         return { folder, title: `Article ${folder}`, desc: '', date: '', thumb: null, url: `${BASE_URL}/${folder}/` };
       }
@@ -248,7 +250,7 @@
             ${meta.date ? `<time>${formatDate(meta.date)}</time>` : ''}
             <h2><a href="${meta.url}">${meta.title}</a></h2>
             ${meta.desc ? `<p>${meta.desc}</p>` : ''}
-            <a href="${meta.url}" class="read-link">Read the Story &rarr;</a>
+            <a href="${meta.url}" class="read-link">${meta.cta || 'Read the Story'} &rarr;</a>
           </div>
         </article>`;
     }
@@ -263,7 +265,7 @@
       if (meta.desc) document.getElementById('hero-excerpt').textContent = meta.desc;
       const cta = document.getElementById('hero-cta');
       cta.href = meta.url;
-      cta.querySelector('span').textContent = 'Read the Story';
+      cta.querySelector('span').textContent = meta.cta || 'Read the Story';
     }
 
     async function init() {
