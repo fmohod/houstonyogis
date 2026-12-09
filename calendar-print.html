@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Printable calendar | Houston Yogis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+  <!--
+    Houston Yogis: the printable calendar sheet (US Letter, portrait).
+
+    WHY THIS IS A PAGE AND NOT A STORED PDF FILE. The sheet has to be "current"
+    and say what dates it covers. A PDF written at publish time is only as
+    current as the last publish, adds a binary to the repository on every
+    calendar update, and makes the site depend on a job that is not part of the
+    site. This page reads the same calendar.json the calendar reads, at the
+    moment of the click, so the sheet can never disagree with the live calendar.
+    The browser's own print window turns it into paper or into a PDF file
+    ("Save as PDF"), with no library and no build step.
+
+    THE LAYOUT is the one from CAMT's templates/schedule_letter.html (masthead
+    with an accent rule, day groups, one entry per class, a colophon with a QR
+    and the "this sheet is a snapshot" line), set in this site's own typefaces.
+    Ink on white paper: the site's dark palette is not used here on purpose.
+
+    RENDER WHAT YOU STORED: a clock time prints only when the record claims that
+    precision, and only the start time, exactly as calendar.html does. Times are
+    the venue's wall time, never the viewer's.
+
+    The QR is assets/qr-calendar.svg and encodes https://houstonyogis.net/calendar
+    (a path on our own domain, so a printed sheet keeps working).
+  -->
+  <style>
+    :root {
+      --paper: #ffffff; --ink: #16171a; --muted: #5d6166; --rule: #d9d5cc;
+      --accent: #9a7436;
+      --font-head: 'Fraunces', Georgia, serif;
+      --font-body: 'Karla', 'Segoe UI', Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: #0A0E0B; color: #EDE6DA; font-family: var(--font-body); }
+
+    /* ---- screen-only controls ---- */
+    .bar { max-width: 8.5in; margin: 0 auto; padding: 22px 16px 18px; }
+    .bar a.back { color: #E7B07A; font-size: 0.95rem; text-decoration: none; }
+    .bar h1 { font-family: var(--font-head); font-weight: 400; font-size: 1.9rem; margin: 10px 0 6px; }
+    .bar p { margin: 0 0 14px; font-size: 1.02rem; line-height: 1.5; color: #C9C1B4; }
+    .ranges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .ranges a {
+      font-size: 0.95rem; font-weight: 700; text-decoration: none; color: #EDE6DA;
+      border: 1px solid #4a4f48; border-radius: 999px; padding: 10px 18px;
+    }
+    .ranges a[aria-current="true"] { background: #EDE6DA; color: #0A0E0B; border-color: #EDE6DA; }
+    button.go {
+      font-family: var(--font-body); font-size: 1.1rem; font-weight: 700; cursor: pointer;
+      background: #E7B07A; color: #0A0E0B; border: 0; border-radius: 999px; padding: 15px 30px;
+    }
+    button.go:hover, button.go:focus-visible { background: #f3c595; }
+    .bar .hint { margin: 12px 0 0; font-size: 0.93rem; }
+
+    /* ---- the sheet ---- */
+    .sheet {
+      background: var(--paper); color: var(--ink);
+      width: min(8.5in, calc(100% - 20px)); min-height: 6in;
+      margin: 6px auto 48px; padding: 0.5in;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.55);
+    }
+    .mast { border-bottom: 1.5pt solid var(--accent); padding-bottom: 0.11in; }
+    .mast .brand { display: flex; align-items: center; gap: 0.09in;
+      font-family: var(--font-head); font-size: 12pt; letter-spacing: 0.4pt; color: var(--accent); }
+    .mast h2 { margin: 0.05in 0 0; font-family: var(--font-head); font-weight: 600;
+      font-size: 23pt; line-height: 1.12; letter-spacing: -0.2pt; }
+    .mast .range { margin-top: 0.05in; font-size: 11.5pt; font-weight: 700; }
+    .mast .asof { margin-top: 0.03in; font-size: 9.5pt; color: var(--muted); }
+
+    .days { padding-top: 0.14in; }
+    /* A fuller sheet runs in two columns, as CAMT's schedule sheet does, so a
+       month stays on one page. A day group never splits across a column. */
+    .days.two { column-count: 2; column-gap: 0.32in; }
+    .days.two .entry { grid-template-columns: 0.72in 1fr; column-gap: 0.10in; }
+    @media screen and (max-width: 640px) { .days.two { column-count: 1; } }
+    .day { break-inside: avoid; page-break-inside: avoid; margin-bottom: 0.10in; }
+    .dayhead { font-family: var(--font-head); font-size: 11.5pt; font-weight: 600;
+      border-bottom: 1pt solid var(--accent); padding-bottom: 0.025in; margin-bottom: 0.02in;
+      break-after: avoid; page-break-after: avoid; }
+    .entry { display: grid; grid-template-columns: 0.95in 1fr; column-gap: 0.14in;
+      padding: 0.06in 0 0.07in; border-bottom: 0.5pt solid var(--rule);
+      break-inside: avoid; page-break-inside: avoid; }
+    .day .entry:last-child { border-bottom: none; }
+    .entry .when { font-size: 9.5pt; font-weight: 700; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.6pt; padding-top: 0.02in; }
+    .entry .title { font-size: 12pt; font-weight: 700; line-height: 1.2; }
+    .entry .venue { font-size: 10pt; margin-top: 0.02in; }
+    .entry .people, .entry .cost { font-size: 9.5pt; color: var(--muted); }
+    .entry.cancelled .title { text-decoration: line-through; color: var(--muted); }
+    .entry .flag { font-size: 8pt; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.8pt; color: #a4331f; text-decoration: none; display: inline-block; }
+    .empty { padding: 0.3in 0; font-size: 12pt; }
+
+    .colophon { border-top: 1.5pt solid var(--accent); margin-top: 0.12in; padding-top: 0.11in;
+      display: flex; align-items: center; gap: 0.16in; break-inside: avoid; page-break-inside: avoid; }
+    .colophon img { width: 0.95in; height: 0.95in; flex: 0 0 auto; }
+    .colophon .site { font-family: var(--font-head); font-size: 13pt; font-weight: 600; }
+    .colophon .words { font-size: 9.5pt; color: var(--muted); line-height: 1.4; }
+
+    @page { size: letter portrait; margin: 0.5in; }
+    @media print {
+      body { background: #fff; }
+      .bar { display: none; }
+      .sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bar">
+    <a class="back" href="calendar.html">&larr; Back to the calendar</a>
+    <h1>Printable calendar</h1>
+    <p>A one-sheet calendar for a front desk, a lobby or an activities board. It is made from what is on the site right now, so every print is current.</p>
+    <nav class="ranges" aria-label="Dates to print">
+      <a href="?range=week" data-range="week">Next 7 days</a>
+      <a href="?range=month" data-range="month">This month</a>
+      <a href="?range=next" data-range="next">Next month</a>
+    </nav>
+    <button class="go" type="button" id="go">Print or save as PDF</button>
+    <p class="hint">To keep a file, choose <b>Save as PDF</b> as the printer in the window that opens. Paper size: Letter.</p>
+  </div>
+
+  <div class="sheet" id="sheet">
+    <div class="mast">
+      <div class="brand">Houston Yogis</div>
+      <h2>Classes &amp; Gatherings</h2>
+    </div>
+    <div class="empty">The printable calendar needs JavaScript. The full calendar is at houstonyogis.net/calendar.</div>
+  </div>
+
+  <script>
+  (function () {
+    var MONTHS = ['January','February','March','April','May','June','July',
+                  'August','September','October','November','December'];
+    var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var SUN = '<svg width="20" height="20" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">' +
+              '<circle cx="15" cy="15" r="4"/><path d="M15 2v6M15 22v6M2 15h6M22 15h6M6 6l4 4M20 20l4 4M6 24l4-4M20 10l4-4"/></svg>';
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+      });
+    }
+    /* Venue wall time from the ISO string's own digits, never the viewer's zone
+     * (matches calendar.html; do not "fix" this to toLocaleTimeString()). */
+    function wallTime(iso) {
+      var m = /T(\d{2}):(\d{2})/.exec(iso || '');
+      if (!m) return '';
+      var h = parseInt(m[1], 10), suffix = h >= 12 ? 'PM' : 'AM';
+      return (h % 12 === 0 ? 12 : h % 12) + ':' + m[2] + ' ' + suffix;
+    }
+    function localDate(iso) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+      return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+    }
+    function longDay(d, withYear) {
+      return DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate() +
+             (withYear ? ', ' + d.getFullYear() : '');
+    }
+    function shortDay(d) { return MONTHS[d.getMonth()].slice(0, 3) + ' ' + d.getDate(); }
+
+    var m = /[?&]range=(week|month|next)\b/.exec(location.search || '');
+    var range = m ? m[1] : 'month';
+    var links = document.querySelectorAll('.ranges a');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('data-range') === range) links[i].setAttribute('aria-current', 'true');
+    }
+
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var from, to, heading;
+    if (range === 'week') {
+      from = today;
+      to = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 6);
+      heading = 'This Week';
+    } else if (range === 'next') {
+      from = new Date(today.getFullYear(), today.getMonth() + 1, 1);
+      to = new Date(today.getFullYear(), today.getMonth() + 2, 0);
+      heading = MONTHS[from.getMonth()] + ' ' + from.getFullYear();
+    } else {
+      from = today;
+      to = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+      heading = MONTHS[from.getMonth()] + ' ' + from.getFullYear();
+    }
+    var rangeText = longDay(from, from.getFullYear() !== to.getFullYear()) + ' to ' + longDay(to, true);
+    var printed = MONTHS[today.getMonth()] + ' ' + today.getDate() + ', ' + today.getFullYear();
+    /* The browser offers the page title as the PDF's file name. */
+    document.title = 'Houston Yogis calendar, ' + shortDay(from) + ' to ' + shortDay(to) + ', ' + to.getFullYear();
+
+    function updatedText(stamp) {      // "_generated": "2026-12-08 16:59"
+      var g = /^(\d{4})-(\d{2})-(\d{2})/.exec(stamp || '');
+      return g ? ' Listings last updated ' + MONTHS[+g[2] - 1] + ' ' + (+g[3]) + ', ' + g[1] + '.' : '';
+    }
+
+    function render(data) {
+      var events = (data.events || []).filter(function (e) {
+        var d = localDate(e.date);
+        return d && d >= from && d <= to;
+      }).sort(function (a, b) {
+        return (a.start || a.date) < (b.start || b.date) ? -1 : 1;
+      });
+
+      var html =
+        '<div class="mast">' +
+          '<div class="brand">' + SUN + '<span>Houston Yogis</span></div>' +
+          '<h2>Classes &amp; Gatherings: ' + esc(heading) + '</h2>' +
+          '<div class="range">' + esc(rangeText) + '</div>' +
+          '<div class="asof">As listed on houstonyogis.net on ' + esc(printed) + '.' +
+            esc(updatedText(data._generated)) + '</div>' +
+        '</div><div class="days' + (events.length > 6 ? ' two' : '') + '">';
+
+      if (!events.length) {
+        html += '<div class="empty">Nothing was listed for these dates when this sheet was made. ' +
+                'New classes are added as teachers publish them.</div>';
+      }
+
+      var current = '';
+      events.forEach(function (e) {
+        var d = localDate(e.date);
+        var key = e.date.slice(0, 10);
+        if (key !== current) {
+          if (current) html += '</div>';
+          current = key;
+          html += '<div class="day"><div class="dayhead">' + esc(longDay(d, false)) + '</div>';
+        }
+        var cancelled = e.status === 'cancelled';
+        var precise = e.precision === 'minute' || e.precision === 'second' || e.precision === 'hour';
+        var time = precise ? wallTime(e.start) : '';
+        var who = (e.instructors && e.instructors.length) ? 'with ' + e.instructors.join(', ') : '';
+        html += '<div class="entry' + (cancelled ? ' cancelled' : '') + '">' +
+                  '<div class="when">' + esc(time) + '</div>' +
+                  '<div>' +
+                    '<div class="title">' + esc(e.title) + '</div>' +
+                    (cancelled ? '<div class="flag">Cancelled' + (e.reason ? ': ' + esc(e.reason) : '') + '</div>' : '') +
+                    (e.venue ? '<div class="venue">' + esc(e.venue) + '</div>' : '') +
+                    (who ? '<div class="people">' + esc(who) + '</div>' : '') +
+                    (e.cost && !cancelled ? '<div class="cost">' + esc(e.cost) + '</div>' : '') +
+                  '</div>' +
+                '</div>';
+      });
+      if (current) html += '</div>';
+
+      html += '</div><div class="colophon">' +
+                '<img src="assets/qr-calendar.svg" alt="">' +
+                '<div>' +
+                  '<div class="site">houstonyogis.net/calendar</div>' +
+                  '<div class="words">This sheet is a snapshot, printed ' + esc(printed) + ', and covers ' +
+                    esc(shortDay(from)) + ' to ' + esc(shortDay(to)) + ' only. Schedules move, so check with the teacher ' +
+                    'before you go. Scan the code or visit the site for the current calendar, or to print a fresh sheet.</div>' +
+                '</div>' +
+              '</div>';
+
+      document.getElementById('sheet').innerHTML = html;
+    }
+
+    document.getElementById('go').addEventListener('click', function () { window.print(); });
+
+    fetch('calendar.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data && Array.isArray(data.events)) render(data); })
+      .catch(function () { /* leave the plain fallback in place */ });
+  })();
+  </script>
+
+</body>
+</html>
