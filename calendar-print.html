@@ -19,6 +19,12 @@
     The browser's own print window turns it into paper or into a PDF file
     ("Save as PDF"), with no library and no build step.
 
+    LENGTH. A light month fits one Letter page; a busy one runs to several, and
+    that is allowed. Every page repeats a short line with the dates covered and
+    the day it was made (the table foot below), so a loose page still says what
+    it is. A day group may continue into the next column or page; a single
+    class never splits.
+
     THE LAYOUT is the one from CAMT's templates/schedule_letter.html (masthead
     with an accent rule, day groups, one entry per class, a colophon with a QR
     and the "this sheet is a snapshot" line), set in this site's own typefaces.
@@ -33,7 +39,7 @@
   -->
   <style>
     :root {
-      --paper: #ffffff; --ink: #16171a; --muted: #5d6166; --rule: #d9d5cc;
+      --paper: #ffffff; --ink: #16171a; --muted: #3f4347; --rule: #d9d5cc;
       --accent: #9a7436;
       --font-head: 'Fraunces', Georgia, serif;
       --font-body: 'Karla', 'Segoe UI', Helvetica, Arial, sans-serif;
@@ -73,15 +79,17 @@
     .mast h2 { margin: 0.05in 0 0; font-family: var(--font-head); font-weight: 600;
       font-size: 23pt; line-height: 1.12; letter-spacing: -0.2pt; }
     .mast .range { margin-top: 0.05in; font-size: 11.5pt; font-weight: 700; }
-    .mast .asof { margin-top: 0.03in; font-size: 9.5pt; color: var(--muted); }
+    .mast .asof { margin-top: 0.03in; font-size: 10.5pt; color: var(--muted); }
 
     .days { padding-top: 0.14in; }
-    /* A fuller sheet runs in two columns, as CAMT's schedule sheet does, so a
-       month stays on one page. A day group never splits across a column. */
+    /* A fuller sheet runs in two columns, as CAMT's schedule sheet does, which
+       keeps a light month on one page. */
     .days.two { column-count: 2; column-gap: 0.32in; }
     .days.two .entry { grid-template-columns: 0.72in 1fr; column-gap: 0.10in; }
     @media screen and (max-width: 640px) { .days.two { column-count: 1; } }
-    .day { break-inside: avoid; page-break-inside: avoid; margin-bottom: 0.10in; }
+    /* A day group MAY break between classes: if it could not, a first day taller
+       than the room under the masthead would leave page 1 blank below it. */
+    .day { margin-bottom: 0.10in; }
     .dayhead { font-family: var(--font-head); font-size: 11.5pt; font-weight: 600;
       border-bottom: 1pt solid var(--accent); padding-bottom: 0.025in; margin-bottom: 0.02in;
       break-after: avoid; page-break-after: avoid; }
@@ -92,8 +100,8 @@
     .entry .when { font-size: 9.5pt; font-weight: 700; color: var(--accent);
       text-transform: uppercase; letter-spacing: 0.6pt; padding-top: 0.02in; }
     .entry .title { font-size: 12pt; font-weight: 700; line-height: 1.2; }
-    .entry .venue { font-size: 10pt; margin-top: 0.02in; }
-    .entry .people, .entry .cost { font-size: 9.5pt; color: var(--muted); }
+    .entry .venue { font-size: 10.5pt; margin-top: 0.02in; }
+    .entry .people, .entry .cost { font-size: 10.5pt; color: var(--muted); }
     .entry.cancelled .title { text-decoration: line-through; color: var(--muted); }
     .entry .flag { font-size: 8pt; font-weight: 700; text-transform: uppercase;
       letter-spacing: 0.8pt; color: #a4331f; text-decoration: none; display: inline-block; }
@@ -103,13 +111,20 @@
       display: flex; align-items: center; gap: 0.16in; break-inside: avoid; page-break-inside: avoid; }
     .colophon img { width: 0.95in; height: 0.95in; flex: 0 0 auto; }
     .colophon .site { font-family: var(--font-head); font-size: 13pt; font-weight: 600; }
-    .colophon .words { font-size: 9.5pt; color: var(--muted); line-height: 1.4; }
+    .colophon .words { font-size: 10.5pt; color: var(--muted); line-height: 1.4; }
+
+    /* The running line: a table foot repeats at the bottom of every printed page. */
+    table.frame { width: 100%; border-collapse: collapse; }
+    table.frame td { padding: 0; }
+    .running { display: none; }
 
     @page { size: letter portrait; margin: 0.5in; }
     @media print {
       body { background: #fff; }
       .bar { display: none; }
       .sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+      .running { display: block; margin-top: 0.10in; padding-top: 0.05in; border-top: 0.5pt solid var(--rule);
+        font-size: 9.5pt; font-weight: 700; color: var(--muted); text-align: center; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
@@ -119,10 +134,10 @@
   <div class="bar">
     <a class="back" href="calendar.html">&larr; Back to the calendar</a>
     <h1>Printable calendar</h1>
-    <p>A one-sheet calendar for a front desk, a lobby or an activities board. It is made from what is on the site right now, so every print is current.</p>
+    <p>A printable calendar for a front desk, a lobby or an activities board. It is made from what is on the site right now, so every print is current. A busy month runs to more than one page.</p>
     <nav class="ranges" aria-label="Dates to print">
       <a href="?range=week" data-range="week">Next 7 days</a>
-      <a href="?range=month" data-range="month">This month</a>
+      <a href="?range=month" data-range="month">Rest of this month</a>
       <a href="?range=next" data-range="next">Next month</a>
     </nav>
     <button class="go" type="button" id="go">Print or save as PDF</button>
@@ -166,6 +181,17 @@
       return DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate() +
              (withYear ? ', ' + d.getFullYear() : '');
     }
+    /* "Today" is the date in Houston, wherever the reader is: a class listed for
+     * the 10th is still today's class to someone reading late on the West Coast. */
+    function houstonToday() {
+      try {
+        var s = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago',
+                  year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+        var d = localDate(s);
+        if (d) return d;
+      } catch (err) { /* fall through to the reader's own date */ }
+      var t = new Date(); t.setHours(0, 0, 0, 0); return t;
+    }
     function shortDay(d) { return MONTHS[d.getMonth()].slice(0, 3) + ' ' + d.getDate(); }
 
     var m = /[?&]range=(week|month|next)\b/.exec(location.search || '');
@@ -175,12 +201,12 @@
       if (links[i].getAttribute('data-range') === range) links[i].setAttribute('aria-current', 'true');
     }
 
-    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var today = houstonToday();
     var from, to, heading;
     if (range === 'week') {
       from = today;
       to = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 6);
-      heading = 'This Week';
+      heading = 'Next 7 Days';
     } else if (range === 'next') {
       from = new Date(today.getFullYear(), today.getMonth() + 1, 1);
       to = new Date(today.getFullYear(), today.getMonth() + 2, 0);
@@ -188,7 +214,8 @@
     } else {
       from = today;
       to = new Date(today.getFullYear(), today.getMonth() + 1, 0);
-      heading = MONTHS[from.getMonth()] + ' ' + from.getFullYear();
+      /* This range starts today, not on the 1st, and the heading says so. */
+      heading = (from.getDate() === 1 ? '' : 'Rest of ') + MONTHS[from.getMonth()] + ' ' + from.getFullYear();
     }
     var rangeText = longDay(from, from.getFullYear() !== to.getFullYear()) + ' to ' + longDay(to, true);
     var printed = MONTHS[today.getMonth()] + ' ' + today.getDate() + ', ' + today.getFullYear();
@@ -205,10 +232,13 @@
         var d = localDate(e.date);
         return d && d >= from && d <= to;
       }).sort(function (a, b) {
-        return (a.start || a.date) < (b.start || b.date) ? -1 : 1;
+        /* By date, then by start time; a class with no clock time leads its day. */
+        var ka = a.date.slice(0, 10) + ' ' + (a.start || ''), kb = b.date.slice(0, 10) + ' ' + (b.start || '');
+        return ka < kb ? -1 : (ka > kb ? 1 : 0);
       });
 
       var html =
+        '<table class="frame"><tbody><tr><td>' +
         '<div class="mast">' +
           '<div class="brand">' + SUN + '<span>Houston Yogis</span></div>' +
           '<h2>Classes &amp; Gatherings: ' + esc(heading) + '</h2>' +
@@ -256,17 +286,33 @@
                     esc(shortDay(from)) + ' to ' + esc(shortDay(to)) + ' only. Schedules move, so check with the teacher ' +
                     'before you go. Scan the code or visit the site for the current calendar, or to print a fresh sheet.</div>' +
                 '</div>' +
-              '</div>';
+              '</div>' +
+              '</td></tr></tbody><tfoot><tr><td><div class="running">Houston Yogis calendar &middot; ' +
+                esc(shortDay(from)) + ' to ' + esc(shortDay(to)) + ', ' + to.getFullYear() +
+                ' &middot; as listed ' + esc(printed) + ' &middot; houstonyogis.net/calendar' +
+              '</div></td></tr></tfoot></table>';
 
       document.getElementById('sheet').innerHTML = html;
+    }
+
+    /* The page's static text says it needs JavaScript, which is only true when
+     * scripts are off. With scripts on, say what is actually happening. */
+    var note = document.querySelector('#sheet .empty');
+    if (note) note.textContent = 'Loading the listings\u2026';
+    function failed() {
+      var n = document.querySelector('#sheet .empty');
+      if (n) n.innerHTML = 'The listings could not be loaded just now. Reload the page to try again, ' +
+        'or see the calendar at <a href="calendar.html">houstonyogis.net/calendar</a>.';
     }
 
     document.getElementById('go').addEventListener('click', function () { window.print(); });
 
     fetch('calendar.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (data) { if (data && Array.isArray(data.events)) render(data); })
-      .catch(function () { /* leave the plain fallback in place */ });
+      .then(function (data) {
+        if (data && Array.isArray(data.events)) render(data); else failed();
+      })
+      .catch(failed);
   })();
   </script>
 
