@@ -68,6 +68,7 @@
     </div>
   </main>
 
+  <script src="features.js?v=1"></script>
   <script>
   /* Houston Yogis — single event / reservation page.
    *
@@ -149,6 +150,7 @@
       var time = precise ? wallTime(e.start) : '';
       var who = (e.instructors && e.instructors.length) ? e.instructors.join(', ') : '';
       var cancelled = e.status === 'cancelled';
+      var page = (window.HY_EVENT_PAGES || {})[e.entity_id];
 
       var head =
         '<p class="ev-kicker">' + (cancelled ? 'Cancelled' : 'Reserve your spot') + '</p>' +
@@ -160,6 +162,8 @@
         (e.cost ? '<p class="ev-meta"><span class="lbl">Cost</span>' + esc(e.cost) + '</p>' : '') +
         (e.description ? '<p class="ev-desc">' + esc(e.description) + '</p>' : '') +
         (e.arrival_notes ? '<p class="ev-desc">' + esc(e.arrival_notes) + '</p>' : '') +
+        /* An event with its own page on this site (features.js). */
+        (page ? '<p class="ev-desc"><a href="' + esc(page.href) + '">' + esc(page.label) + ' &rarr;</a></p>' : '') +
         '<hr class="ev-rule">';
 
       var body;
