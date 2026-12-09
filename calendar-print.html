@@ -264,7 +264,7 @@
        * splits. So wherever the sheet turns a column or a page, the next thing
        * printed is a day name: the day's own, or the same day marked
        * "(continued)". A block is short enough to fit under the masthead. */
-      var DAY_BLOCK = 5;   // two blocks of five fill a Letter column
+      var DAY_BLOCK = 4;   // measured: never more pages than 5, and holds when the web fonts fail to load
       var current = '', inBlock = 0;
       events.forEach(function (e) {
         var d = localDate(e.date);
