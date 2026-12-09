@@ -91,6 +91,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://houstonyogis.net/0004/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://houstonyogis.net/0003/</loc>
     <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
