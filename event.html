@@ -115,7 +115,15 @@
       var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(dateStr || '');
       if (!m) return false;
       var d = new Date(+m[1], +m[2] - 1, +m[3]); d.setHours(0,0,0,0);
+      /* "Today" is the Houston date, as on calendar.html, so the two pages
+       * agree about what has already happened wherever the reader is. */
       var today = new Date(); today.setHours(0,0,0,0);
+      try {
+        var s = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago',
+                  year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+        var h = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+        if (h) today = new Date(+h[1], +h[2] - 1, +h[3]);
+      } catch (err) { /* keep the reader's own date */ }
       return d < today;
     }
     /* Free-to-reserve ONLY when the record says so: explicit free/rsvp, or a
