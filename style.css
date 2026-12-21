@@ -140,23 +140,30 @@ a   { color: inherit; text-decoration: none; }
   /* Pages whose row ends in the search icon (the home page and the articles):
      the icon stays in view at the right end while the links scroll under it.
      Before this it sat past the last link, off screen on a phone. The links
-     fade out just before it, and the last 44px stay solid for the icon.
+     fade out in the 24px gap before it (68px = that gap plus the 44px icon),
+     so the last link is fully solid once the row is scrolled to its end.
+     While one of the links has keyboard focus none of this applies and the
+     row is the plain one above, so a focused link is never under the icon.
      Pages with no search icon keep the plain fade above; so does a browser
      that cannot read :has(). */
-  .masthead-nav:has(.masthead-search) {
+  .masthead-nav:has(.masthead-search):not(:has(a:not(.masthead-search):focus-visible)) {
     padding-right: 0;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 100px), transparent calc(100% - 44px), #000 calc(100% - 44px));
-            mask-image: linear-gradient(to right, #000 calc(100% - 100px), transparent calc(100% - 44px), #000 calc(100% - 44px));
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 68px), transparent calc(100% - 44px), #000 calc(100% - 44px));
+            mask-image: linear-gradient(to right, #000 calc(100% - 68px), transparent calc(100% - 44px), #000 calc(100% - 44px));
   }
-  .masthead-nav:has(.masthead-search) a.masthead-search {
+  .masthead-nav:has(.masthead-search):not(:has(a:not(.masthead-search):focus-visible)) a.masthead-search {
     position: sticky; right: 0; z-index: 1;
     flex: none; width: 44px; margin-left: auto;
     justify-content: flex-end; align-items: center;
     background: rgb(10, 14, 11);
   }
+  /* the row clips an outline drawn outside the link, so draw it inside */
+  .masthead-nav:has(.masthead-search) a.masthead-search:focus-visible {
+    outline: 2px solid var(--color-accent); outline-offset: -2px;
+  }
   /* over a picture the bar is see-through, so the icon keeps a dark tile:
      without it the links show through as they pass under the icon */
-  .has-scenes .masthead:not(.is-solid) .masthead-nav:has(.masthead-search) a.masthead-search {
+  .has-scenes .masthead:not(.is-solid) .masthead-nav:has(.masthead-search):not(:has(a:not(.masthead-search):focus-visible)) a.masthead-search {
     justify-content: center; border-radius: 6px;
   }
 }
