@@ -1,4 +1,4 @@
-/* 0005 — the magazine profile layout of 0002 and 0003, plus two rules for upright pictures. Uses only the tokens style.css defines on :root. */
+/* 0005 — the magazine profile layout of 0002 and 0003, plus one rule for an upright lead picture. Uses only the tokens style.css defines on :root. */
 
 .feature {
   background: var(--color-bg);
@@ -173,16 +173,10 @@ figcaption {
   .feature-lede::first-letter { font-size: 3.4rem; }
 }
 
-/* 0005: the lead and the opening picture are upright phone frames. Keep them to a
-   readable column so a tall picture is not taller than two screens. */
+/* 0005: the lead is an upright phone frame. Keep it to a readable column so it is
+   not taller than two screens. */
 .feature-hero-tall {
   margin-left: auto;
   margin-right: auto;
   max-width: 30rem;
-}
-
-.feature-inline-tall {
-  max-width: 26rem;
-  margin-left: auto;
-  margin-right: auto;
 }
