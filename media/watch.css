@@ -326,3 +326,25 @@ a.sv-card:hover, a.sv-card:focus-visible { transform: scale(1.07); z-index: 5; b
   .sv-player::before { animation: none; }
   a.sv-card:hover, a.sv-card:focus-visible, .sv-btn--play:hover, .sv-btn--info:hover { transform: none; }
 }
+
+/* ── ADVERTISEMENT BAND ──────────────────────────────────────
+   One per page, above the footer, never inside a story. A dashed
+   frame and the word ADVERTISEMENT, so it cannot be taken for a
+   story card. A booked advertisement is words, a link and at most
+   one picture; outbound links carry rel="sponsored nofollow".
+   Rules: https://cadenzaarthouse.com/how-we-are-paid.html */
+.ad-band {
+  max-width: 720px; margin: 64px auto 56px; padding: 14px 20px 18px;
+  border: 1px dashed rgba(244, 239, 230, 0.5); background: transparent;
+  text-align: center; box-sizing: border-box;
+}
+@media (max-width: 760px) { .ad-band { margin-left: 20px; margin-right: 20px; } }
+.ad-band-label {
+  font-family: 'Karla', sans-serif; font-size: 0.8rem; font-variant-caps: all-small-caps;
+  letter-spacing: 0.24em; color: #B4B0A6; margin: 0 0 8px;
+}
+.ad-band-line { font-family: 'Lora', Georgia, serif; font-size: 0.98rem; line-height: 1.6; color: #E9E3D8; margin: 0; }
+.ad-band-line a { color: #F4EFE6; text-decoration: underline; text-underline-offset: 3px; }
+.ad-band-line a:hover { color: #E7B07A; }
+.ad-band-line a:focus-visible { outline: 2px solid #E7B07A; outline-offset: 3px; }
+.ad-band img { display: block; max-width: 100%; height: auto; margin: 10px auto 0; }
