@@ -6,3 +6,6 @@
 CNAME
 wrangler.jsonc
 wrangler.toml
+.gitignore
+.wrangler
+node_modules
