@@ -1,10 +1,9 @@
 # Advertisements placed on houstonyogis.net
 
 The record of every advertisement placed on this site: the business name, the dates it runs, and the pages it
-is on. No contact details go in this file. This file is not served.
+is on. No contact details go in this file.
 
 Rules and prices are public: https://cadenzaarthouse.com/how-we-are-paid.html and https://cadenzaarthouse.com/advertise.html.
-Copy and rulings: `F:\Apps\Researchers Working\communications\how-we-are-paid-COPY-2026-12-22.md`.
 
 ## Placed
 
