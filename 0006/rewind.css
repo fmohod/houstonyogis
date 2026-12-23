@@ -1,0 +1,301 @@
+/* 0006 — The 5-Day Rewind, coming soon.
+   The page is dressed as a home-video tape: an on-screen display, scan lines,
+   a shelf of five tapes and a counter that runs backward as the reader scrolls.
+   Site tokens come from ../style.css. The few colours named here are the tape
+   dressing only (the menu blue, the label cream, the five stripe colours).
+   With scripts off, reduced motion on or data saver on, nothing moves and every
+   screen shows its still. */
+
+.rw {
+  --osd: 'VT323', ui-monospace, 'Courier New', monospace;
+  --hand: 'Caveat', 'Segoe Print', cursive;
+  --osd-ink: #F1F1E6;
+  --blue: #17266F;
+  --cream: #F3EBD9;
+  --ink: #241C14;
+  background: var(--color-bg);
+  overflow-x: clip;
+}
+:where(.rw) p { margin: 0; }   /* no weight, so every class below can set its own margin */
+main.rw { max-width: none; margin: 0; padding: 0; }   /* the site's main is a padded column; this page runs edge to edge */
+
+/* ── screens: a clip, its scan lines, its on-screen display ── */
+.rw-screen { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--color-dark); }
+.rw-screen .rw-vid {
+  position: absolute; left: 0; top: -10%;
+  width: 100%; height: 120%;
+  object-fit: cover; object-position: var(--focus, 50%) 50%;
+  will-change: transform;
+}
+.rw-screen::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(6,9,7,0.92) 0%, rgba(6,9,7,0.55) 30%, rgba(6,9,7,0.05) 58%, rgba(6,9,7,0.35) 100%);
+}
+.rw-scan {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.20) 2px 3px);
+}
+.rw-track {
+  position: absolute; left: 0; right: 0; top: -20%; height: 12%; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.10) 45%, rgba(255,255,255,0.16) 52%, rgba(255,255,255,0) 100%);
+}
+.rw-osd {
+  position: absolute; z-index: 2;
+  top: calc(var(--rw-top, 0px) + 0.9rem);
+  font-family: var(--osd); font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1;
+  letter-spacing: 0.04em; color: var(--osd-ink);
+  text-shadow: 2px 0 rgba(255,70,70,0.55), -2px 0 rgba(70,200,255,0.55);
+}
+.rw-osd-play { left: 1.1rem; }
+.rw-osd-sp { right: 1.1rem; }
+.rw-osd span { font-size: 0.7em; }
+
+/* ── 1. the tape starts ── */
+.rw-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: flex-end;
+  background: var(--color-dark);
+}
+.has-scenes .rw-hero, .has-scenes .rw-band { --rw-top: var(--bar-h); }
+.rw-hero-text { padding: 0 1.25rem 7.5rem; max-width: 46rem; margin: 0 auto; width: 100%; }
+.rw-kicker, .rw-label {
+  font-family: var(--font-meta); font-weight: 700; font-size: 0.9rem;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent);
+}
+.rw-kicker { margin-bottom: 0.8rem; }
+.rw-hero .rw-kicker { text-shadow: 0 1px 10px rgba(6,9,7,0.95), 0 0 2px rgba(6,9,7,0.9); }
+.rw-title {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(3.3rem, 15vw, 7rem); line-height: 0.94;
+  color: var(--color-primary); margin: 0 0 0.9rem; letter-spacing: -0.01em;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.5);
+}
+.rw-title em { font-style: italic; font-weight: 500; color: var(--color-accent); }
+.rw-with {
+  font-family: var(--font-meta); font-weight: 700; font-size: 1.05rem;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-primary);
+}
+.rw .rw-dek {
+  font-family: var(--font-body); font-style: italic; font-size: 1.3rem; line-height: 1.45;
+  color: var(--color-text); margin-top: 1rem; max-width: 30rem;
+}
+.rw-hint {
+  position: absolute; left: 0; right: 0; bottom: 4.4rem; text-align: center;
+  font-family: var(--osd); font-size: 1.35rem; letter-spacing: 0.06em; color: var(--color-text-soft);
+}
+.rw-hint span { color: var(--color-accent); font-size: 0.8em; }
+
+/* ── sections of words ── */
+.rw-sec { padding: 4.5rem 1.25rem; position: relative; }
+.rw-col { max-width: 40rem; margin: 0 auto; }
+.rw-col-wide { max-width: 62rem; }
+.rw-h2 {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(2.1rem, 8vw, 3.2rem); line-height: 1.08;
+  color: var(--color-primary); margin: 0 0 1.2rem;
+}
+.rw-sec p { font-size: 1.22rem; line-height: 1.65; }
+.rw-intro p + p { margin-top: 1.1rem; }
+.rw .rw-big {
+  font-family: var(--font-display); font-style: italic; font-weight: 500;
+  font-size: clamp(1.5rem, 5.6vw, 1.95rem); line-height: 1.35; color: var(--color-primary);
+}
+.rw-label { margin-bottom: 0.9rem; }
+
+/* the sticker on the box */
+.rw-sticker {
+  float: right; width: 7.2rem; height: 7.2rem; margin: -0.6rem 0 0.6rem 1rem;
+  border-radius: 50%; shape-outside: circle(50%);
+  background: var(--color-accent); color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transform: rotate(-13deg);
+  box-shadow: 0 0 0 3px var(--color-accent), 0 0 0 4px rgba(36,28,20,0.6) inset, 0 10px 24px rgba(0,0,0,0.45);
+  outline: 2px dashed rgba(36,28,20,0.55); outline-offset: -9px;
+  font-family: var(--font-meta); font-weight: 700; text-transform: uppercase;
+  line-height: 1.05; text-align: center;
+}
+.rw-sticker span { font-size: 0.78rem; letter-spacing: 0.14em; }
+.rw-sticker b { font-family: var(--osd); font-weight: 400; font-size: 2rem; letter-spacing: 0.04em; }
+
+/* ── 3. on every tape: the menu ── */
+.rw-menu-sec { background: var(--color-surface); }
+.rw-menu {
+  background: var(--blue); color: var(--osd-ink);
+  border-radius: 0.6rem; padding: 1.3rem 1.1rem 1.1rem;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45), inset 0 0 60px rgba(0,0,0,0.35);
+  position: relative; overflow: hidden;
+}
+.rw-menu::after, .rw-blue::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.16) 2px 3px);
+}
+.rw-menu-head, .rw-menu-foot {
+  font-family: var(--osd); font-size: 1.5rem; letter-spacing: 0.08em; line-height: 1;
+  display: flex; justify-content: space-between;
+}
+.rw-menu-foot { justify-content: center; opacity: 0.8; margin-top: 1rem; font-size: 1.3rem; }
+.rw-menu-list { list-style: none; margin: 1rem 0 0; padding: 0; }
+.rw-menu-list li { padding: 0.75rem 0.7rem; border-radius: 0.2rem; }
+.rw-menu-list li + li { margin-top: 0.25rem; }
+.rw-menu-list b {
+  display: block; font-family: var(--osd); font-weight: 400;
+  font-size: 2.3rem; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.rw-menu-list b::before { content: "\00a0\00a0"; }
+.rw-menu-list span { display: block; font-family: var(--font-meta); font-size: 1.15rem; line-height: 1.45; margin-top: 0.25rem; padding-left: 1.05rem; }
+.rw-menu-list li.on { background: var(--osd-ink); color: var(--blue); }
+.rw-menu-list li.on b::before { content: "\25B6\00a0"; font-size: 0.6em; vertical-align: 0.2em; }
+html:not(.rw-js) .rw-menu-list li:first-child { background: var(--osd-ink); color: var(--blue); }
+
+.rw-stats { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 2.2rem 0 0; padding: 0; text-align: center; }
+.rw-stats b { display: block; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.4rem, 11vw, 3.6rem); line-height: 1; color: var(--color-accent); }
+.rw-stats span { display: block; font-family: var(--font-meta); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-soft); margin-top: 0.45rem; }
+
+/* ── 4. the shelf ── */
+.rw-day { display: grid; gap: 1.5rem; margin-top: 3.2rem; }
+.rw-tv {
+  background: linear-gradient(160deg, #4A3A2A 0%, #2C2118 55%, #1D150E 100%);
+  border-radius: 1.1rem; padding: 0.85rem 0.85rem 2.1rem; position: relative;
+  box-shadow: 0 22px 44px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.rw-tv::before {            /* the two knobs */
+  content: ""; position: absolute; right: 1.1rem; bottom: 0.62rem; width: 0.85rem; height: 0.85rem; border-radius: 50%;
+  background: #C9B48C; box-shadow: -1.5rem 0 0 #C9B48C, inset 0 -2px 3px rgba(0,0,0,0.45);
+}
+.rw-tv::after {             /* the speaker slots */
+  content: ""; position: absolute; left: 1.1rem; bottom: 0.78rem; width: 4.2rem; height: 0.55rem;
+  background: repeating-linear-gradient(to right, rgba(0,0,0,0.55) 0 3px, rgba(0,0,0,0) 3px 7px);
+}
+.rw-tube {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #000;
+  border-radius: 1.5rem / 1.25rem;
+  box-shadow: inset 0 0 2.6rem rgba(0,0,0,0.85), 0 0 0 3px #120D08;
+}
+.rw-tube .rw-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rw-tube::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: radial-gradient(120% 90% at 30% 12%, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 38%),
+              radial-gradient(100% 100% at 50% 50%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.55) 100%);
+}
+.rw-ch {
+  position: absolute; z-index: 3; top: 0.7rem; right: 0.95rem;
+  font-family: var(--osd); font-size: 1.55rem; line-height: 1; letter-spacing: 0.06em; color: #8CFF9A;
+  text-shadow: 0 0 6px rgba(140,255,154,0.6);
+}
+.rw-spine {
+  display: flex; flex-direction: column; gap: 0.1rem;
+  background: var(--cream); color: var(--ink);
+  border-left: 1.05rem solid var(--stripe);
+  border-radius: 0.2rem; padding: 0.6rem 0.9rem 0.7rem;
+  box-shadow: 0 0 0 0.5rem #15120E, 0 0 0 calc(0.5rem + 1px) rgba(255,255,255,0.10), 0 16px 30px rgba(0,0,0,0.5);
+  margin: 0.5rem; position: relative;
+  background-image: linear-gradient(to right, var(--stripe) 0 0.3rem, transparent 0.3rem), linear-gradient(var(--cream), var(--cream));
+  background-position: 0.35rem 0, 0 0; background-repeat: no-repeat;
+}
+.rw-spine-n { font-family: var(--font-meta); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.18em; text-transform: uppercase; padding-left: 0.75rem; }
+.rw-spine-t { font-family: var(--hand); font-weight: 700; font-size: clamp(1.9rem, 8vw, 2.5rem); line-height: 1.05; padding-left: 0.75rem; transform: rotate(-1.2deg); transform-origin: left center; }
+.rw .rw-tape p { font-family: var(--font-body); font-style: italic; font-size: 1.3rem; line-height: 1.45; margin-top: 1.3rem; padding: 0 0.5rem; color: var(--color-text); }
+
+/* ── 5. pause ── */
+.rw-band {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 86vh; min-height: 86svh;
+  display: flex; align-items: flex-end; background: var(--color-dark);
+}
+.rw-band-text { padding: 0 1.25rem 3.6rem; max-width: 40rem; margin: 0 auto; width: 100%; }
+.rw-band-text p { font-size: 1.25rem; line-height: 1.6; color: var(--color-text); }
+
+/* ── 6. coming soon ── */
+.rw-blue {
+  background: var(--blue); color: var(--osd-ink); position: relative; overflow: hidden;
+  border-radius: 0.6rem; padding: 3.4rem 1.3rem 2.2rem; text-align: center;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45), inset 0 0 70px rgba(0,0,0,0.4);
+}
+.rw-blue-osd { position: absolute; top: 0.9rem; left: 1.1rem; font-family: var(--osd); font-size: 1.6rem; line-height: 1; letter-spacing: 0.06em; }
+.rw-blue-osd span { font-size: 0.7em; }
+.rw-blue h2 {
+  font-family: var(--osd); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(3.4rem, 17vw, 6rem); line-height: 0.9; letter-spacing: 0.04em; margin: 0 0 1.1rem;
+  text-shadow: 3px 0 rgba(255,70,70,0.5), -3px 0 rgba(70,200,255,0.5);
+}
+.rw .rw-blue p { font-family: var(--font-meta); font-size: 1.2rem; line-height: 1.5; }
+.rw .rw-blue p + p { margin-top: 0.7rem; }
+.rw-cta { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin-top: 2rem; }
+.rw-btn {
+  display: inline-block; font-family: var(--font-meta); font-weight: 700; font-size: 1rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 1rem 1.5rem; border-radius: 999px; border: 1px solid var(--color-primary);
+  background: var(--color-primary); color: var(--color-bg);
+}
+.rw-btn-quiet { background: transparent; color: var(--color-primary); }
+.rw-btn:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-bg); }
+.rw-btn:focus-visible, .rw-hud-btn:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.rw .rw-note { font-family: var(--font-meta); font-size: 1.02rem; line-height: 1.6; color: var(--color-text-soft); margin-top: 2.2rem; text-align: center; }
+
+/* ── the tape counter ── */
+.rw-hud {
+  position: fixed; left: 0.75rem; bottom: 0.75rem; z-index: 40;
+  display: flex; align-items: center; gap: 0.2rem;
+  background: rgba(6,9,7,0.86); border: 1px solid var(--color-rule); border-radius: 0.5rem;
+  padding: 0 0 0 0.65rem;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.rw-hud[hidden] { display: none; }
+.rw-hud-read { margin: 0; display: flex; gap: 0.5rem; font-family: 'VT323', ui-monospace, monospace; font-size: 1.35rem; line-height: 1; letter-spacing: 0.05em; color: #F1F1E6; }
+.rw-hud-mode { color: var(--color-accent); min-width: 4.1em; }
+.rw-hud-btn {
+  font-family: 'VT323', ui-monospace, monospace; font-size: 1.1rem; color: var(--color-text-soft);
+  background: none; border: 0; border-left: 1px solid var(--color-rule);
+  margin-left: 0.55rem; padding: 0; min-height: 44px; min-width: 44px; cursor: pointer;
+}
+.rw-hud-btn:hover { color: var(--color-primary); }
+
+/* ── an upright phone: the whole figure, in a square picture above the title ── */
+@media (max-aspect-ratio: 4/5) {
+  .rw-hero { flex-direction: column; align-items: stretch; justify-content: flex-start; }
+  .rw-hero .rw-screen { position: relative; inset: auto; z-index: 0; flex: none; aspect-ratio: 1 / 1; margin-top: var(--rw-top, 0px); }
+  .rw-hero .rw-screen .rw-vid { top: 0; height: 100%; transform: none !important; }
+  .rw-hero .rw-screen::after { background: linear-gradient(to top, rgba(6,9,7,1) 0%, rgba(6,9,7,0.5) 16%, rgba(6,9,7,0) 36%); }
+  .rw-hero .rw-osd { top: calc(var(--rw-top, 0px) + 0.8rem); }
+  .rw-hero-text { position: relative; z-index: 2; margin-top: -2.6rem; padding-bottom: 7rem; }
+}
+
+/* ── wider screens ── */
+@media (min-width: 760px) {
+  .rw-hero-text { padding-bottom: 8rem; }
+  .rw-sec { padding: 6.5rem 2rem; }
+  .rw-sticker { width: 9rem; height: 9rem; margin-right: -2rem; }
+  .rw-sticker b { font-size: 2.5rem; }
+  .rw-sticker span { font-size: 0.9rem; }
+  .rw-menu { padding: 1.8rem 1.8rem 1.4rem; }
+  .rw-day { grid-template-columns: 1.15fr 1fr; align-items: center; gap: 3.5rem; margin-top: 4.5rem; }
+  .rw-day:nth-of-type(even) .rw-tv { order: 2; }
+  .rw-band-text { padding-bottom: 5rem; }
+  .rw-blue { padding: 4.2rem 2rem 3rem; }
+}
+
+/* ── motion: only with scripts on, and only for readers who have not asked for stillness ── */
+@media (prefers-reduced-motion: no-preference) {
+  .rw-js .rw-track { animation: rw-track 8s linear infinite; }
+  .rw-js .rw-osd-play span, .rw-js .rw-blue-osd span { animation: rw-blink 1.2s steps(1, end) infinite; }
+  .rw-js .rw-hint { animation: rw-bob 2.4s ease-in-out infinite; }
+  .rw-js .rw-sticker { animation: rw-wob 5s ease-in-out infinite; }
+  .rw-js .rw-day .rw-tv, .rw-js .rw-day .rw-tape, .rw-js .rw-menu, .rw-js .rw-blue {
+    opacity: 0; transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .rw-js .rw-day .rw-tv { transform: translateY(28px) scale(0.97); }
+  .rw-js .rw-day .rw-tape { transform: translateX(46px) rotate(2deg); transition-delay: 0.18s; }
+  .rw-js .rw-day:nth-of-type(even) .rw-tape { transform: translateX(-46px) rotate(-2deg); }
+  .rw-js .rw-menu, .rw-js .rw-blue { transform: translateY(26px); }
+  .rw-js .rw-day.in .rw-tv, .rw-js .rw-day.in:nth-of-type(n) .rw-tape, .rw-js .rw-menu.in, .rw-js .rw-blue.in { opacity: 1; transform: none; }
+  .rw-vid { transition: opacity 0.35s linear; }
+  .rw-vid.rw-out { opacity: 0; }
+  .rw-js.rw-paused .rw-track, .rw-js.rw-paused .rw-osd-play span, .rw-js.rw-paused .rw-blue-osd span,
+  .rw-js.rw-paused .rw-hint, .rw-js.rw-paused .rw-sticker { animation-play-state: paused; }
+}
+@keyframes rw-track { 0%, 72% { top: -20%; } 100% { top: 112%; } }
+@keyframes rw-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0; } }
+@keyframes rw-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@keyframes rw-wob { 0%, 100% { transform: rotate(-13deg); } 50% { transform: rotate(-8deg); } }
