@@ -33,7 +33,7 @@
     'aisha-fold':          { focus: '50% 50%', light: true },
     'aisha-leg-stretch':   { focus: '62% 50%', light: true },
     'aisha-class':         { focus: '92% 50%', light: true },
-    'korie-home':          { focus: '72% 50%' }
+    'korie-home':          { focus: '72% 0%' }
   };
   var GUIDES = { 'nahnah': 'nahnah-willow-bowls', 'aisha-k-shahid': 'aisha-deck-a' };
   // The homepage opens on the newest feature, so its clip follows that feature's folder.
