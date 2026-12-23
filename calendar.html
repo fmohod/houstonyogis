@@ -8,6 +8,11 @@
   <link rel="stylesheet" href="scenes.css?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,500;1,9..144,600&family=Lora:ital,wght@0,400;0,600;1,400&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* The event a link pointed at (calendar.html#<id>): a steady mark, no flash. */
+    .list-item.is-linked { box-shadow: inset 3px 0 0 var(--color-accent); padding-left: 16px; padding-right: 16px; background: rgba(231,176,122,0.07); }
+    .list-item:focus { outline: none; }
+  </style>
 </head>
 <body>
 
@@ -151,7 +156,10 @@
         if (e.description) notes.push(esc(e.description));
         if (e.arrival_notes) notes.push(esc(e.arrival_notes));
 
-        html += '<div class="list-item" style="animation-delay:' +
+        /* The feed's own id is the event's address on this page:
+           calendar.html#<id> (see showLinked below). */
+        html += '<div class="list-item"' + (e.id ? ' id="' + esc(e.id) + '" tabindex="-1"' : '') +
+                ' style="animation-delay:' +
                 Math.min(i * 0.03, 0.4) + 's;' +
                 (cancelled ? 'opacity:0.55;' : '') + '">' +
                   '<div class="list-body">' +
@@ -179,7 +187,26 @@
       });
 
       root.innerHTML = html;
+      showLinked();
     }
+
+    /* calendar.html#<id> opens at that event and marks it. Called after the
+       events are drawn, since they do not exist when the page first loads, and
+       again if the hash changes. An id that is not on the page (the event has
+       passed) does nothing: the page stays at the top. */
+    function showLinked() {
+      var id = '';
+      try { id = decodeURIComponent((location.hash || '').slice(1)); } catch (err) { return; }
+      var old = document.querySelector('.list-item.is-linked');
+      if (old) old.classList.remove('is-linked');
+      if (!id) return;
+      var el = document.getElementById(id);
+      if (!el || !el.classList.contains('list-item')) return;
+      el.classList.add('is-linked');
+      el.scrollIntoView({ block: 'start' });
+      try { el.focus({ preventScroll: true }); } catch (err) { /* older browsers */ }
+    }
+    window.addEventListener('hashchange', showLinked);
 
     fetch('calendar.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
