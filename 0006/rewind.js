@@ -60,6 +60,21 @@
     });
   }
 
+  /* the opening clip runs backward for a few seconds; the display says so while it does */
+  if (moving) {
+    var hv = document.querySelector('.rw-hero .rw-vid[data-rew]');
+    var word = document.querySelector('.rw-osd-play b'), mark = document.querySelector('.rw-osd-play span');
+    if (hv && word && mark) {
+      var span = hv.getAttribute('data-rew').split(','), from = +span[0], to = +span[1], was = null;
+      hv.addEventListener('timeupdate', function () {
+        var rew = hv.currentTime >= from && hv.currentTime < to;
+        if (rew === was) return; was = rew;
+        word.textContent = rew ? 'REW' : 'PLAY';
+        mark.textContent = rew ? '\u25C0\u25C0' : '\u25B6';
+      });
+    }
+  }
+
   /* things that arrive as they come on screen */
   var arrive = Array.prototype.slice.call(document.querySelectorAll('.rw-day, .rw-menu, .rw-blue'));
   if ('IntersectionObserver' in window && !still) {

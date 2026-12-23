@@ -33,11 +33,11 @@
     'aisha-fold':          { focus: '50% 50%', light: true },
     'aisha-leg-stretch':   { focus: '62% 50%', light: true },
     'aisha-class':         { focus: '92% 50%', light: true },
-    'korie-breath':        { focus: '50% 50%' }
+    'korie-home':          { focus: '72% 50%' }
   };
   var GUIDES = { 'nahnah': 'nahnah-willow-bowls', 'aisha-k-shahid': 'aisha-deck-a' };
   // The homepage opens on the newest feature, so its clip follows that feature's folder.
-  var FEATURES = { '0002': 'pool-float-b', '0003': 'aisha-deck-a', '0006': 'korie-breath' };
+  var FEATURES = { '0002': 'pool-float-b', '0003': 'aisha-deck-a', '0006': 'korie-home' };
 
   var root = document.documentElement;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
