@@ -199,11 +199,12 @@ for the full back-and-forth that produced this. The question it leads with is
 - `register.html` and the homepage newsletter form (`index.html`) are both
   wired to **Web3Forms** with a live access key (added 2026-07-06):
   `5dc0d589-7995-41de-9f4a-32031f98948e`. **The recipient inbox is configured
-  on the Web3Forms dashboard side, not in this repo's code** — the intent is
-  everything routes to `info@houstonyogis.net`, but that's set by whichever
-  email the key/form was created against in the Web3Forms dashboard. If
-  submissions aren't landing at info@houstonyogis.net, fix it there, not in
-  the HTML. Both forms submit via `fetch()` (AJAX, in-page success/error
+  on the Web3Forms dashboard side, not in this repo's code**. Checked
+  2026-12-24: the notices do NOT arrive at `info@houstonyogis.net`; they go to
+  the address the key was created against. Change that on the Web3Forms side,
+  not in the HTML. There is no mailing list behind the newsletter box: each
+  signup is one notice, and the page promises only to write when a newsletter
+  starts. Both forms submit via `fetch()` (AJAX, in-page success/error
   message, no page reload) and also carry a `redirect` hidden field pointing
   at `thank-you.html` as the no-JS fallback — if JavaScript fails, the
   browser does a normal POST and lands on that page instead of showing raw

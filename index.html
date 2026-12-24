@@ -156,7 +156,7 @@
     <section class="home-section" id="newsletter" style="margin-bottom:0;">
       <div class="newsletter-block">
         <h2>Stay in the Loop</h2>
-        <p>New stories and events, delivered occasionally, never spam.</p>
+        <p>We&rsquo;re getting our email newsletter ready. Leave your address and we&rsquo;ll write when it starts.</p>
         <form class="newsletter-form" id="newsletter-form" action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value="5dc0d589-7995-41de-9f4a-32031f98948e">
           <input type="hidden" name="subject" value="Houston Yogis — Newsletter Signup">
@@ -333,7 +333,7 @@
           .then(data => {
             if (data.success) {
               form.style.display = 'none';
-              messageEl.textContent = "You're on the list — thanks for subscribing.";
+              messageEl.textContent = "Thank you. We'll write to you when the newsletter starts.";
               messageEl.className = 'form-message success';
             } else {
               messageEl.textContent = 'Something went wrong. Please try again.';
