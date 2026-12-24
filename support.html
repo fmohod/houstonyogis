@@ -31,6 +31,9 @@
     }
     /* The contact address reads as a link. */
     .sup-reassure a, .sup-more-grid a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+      /* No benefit lists: let the tagline take the slack so prices and buttons line up. */
+    .sup-tier { display: flex; flex-direction: column; }
+    .sup-tier .sup-tagline { flex: 1 0 auto; }
   </style>
 </head>
 <body>
@@ -87,11 +90,6 @@
             <span class="amount" data-monthly="$5" data-annual="$50">$5</span>
             <span class="period" data-monthly="/ month" data-annual="/ year">/ month</span>
           </div>
-          <ul>
-            <li>Support independent documentation of Houston's wellness community</li>
-            <li>Monthly members' dispatch by email</li>
-            <li>Early access to new stories</li>
-          </ul>
           <a class="sup-cta" data-plan="friend" data-href-monthly="https://square.link/u/gfp76EGM" data-href-annual="https://square.link/u/Mas5n22k" href="https://square.link/u/gfp76EGM" target="_blank" rel="noopener">Join as Friend</a>
         </article>
 
@@ -102,10 +100,6 @@
             <span class="amount" data-monthly="$15" data-annual="$150">$15</span>
             <span class="period" data-monthly="/ month" data-annual="/ year">/ month</span>
           </div>
-          <ul>
-            <li>Everything in Friend</li>
-            <li>Members-only event invitations</li>
-          </ul>
           <a class="sup-cta" data-plan="patron" data-href-monthly="https://square.link/u/rAolLkVy" data-href-annual="https://square.link/u/K96B1ycK" href="https://square.link/u/rAolLkVy" target="_blank" rel="noopener">Become a Patron</a>
         </article>
 
@@ -116,15 +110,12 @@
             <span class="amount" data-monthly="$50" data-annual="$500">$50</span>
             <span class="period" data-monthly="/ month" data-annual="/ year">/ month</span>
           </div>
-          <ul>
-            <li>Everything in Patron</li>
-            <li>Invitation to community gatherings</li>
-          </ul>
           <a class="sup-cta" data-plan="benefactor" data-href-monthly="https://square.link/u/BDSpjVxM" data-href-annual="https://square.link/u/9WXi8lUO" href="https://square.link/u/BDSpjVxM" target="_blank" rel="noopener">Become a Benefactor</a>
         </article>
 
       </div>
 
+      <p class="sup-reassure">Every level supports the same work. Choose the amount that suits you.</p>
       <p class="sup-reassure">Questions? Write to <a href="mailto:info@houstonyogis.net">info@houstonyogis.net</a>.</p>
     </section>
 
