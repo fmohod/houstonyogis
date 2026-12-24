@@ -40,6 +40,9 @@
 .scene-open .scene-body {
   min-height: 100vh; min-height: 100svh;
   display: flex; flex-direction: column; justify-content: flex-end;
+  /* The bar floats over the top of the scene. In a short window the words are taller than
+     the room under it, so keep them clear of the bar and let the scene grow instead. */
+  padding-top: calc(var(--bar-h, 0px) + 20px);
   padding-bottom: 11vh;
 }
 .has-scenes .scene-open .feature-head { margin: 0 auto; max-width: 46rem; }

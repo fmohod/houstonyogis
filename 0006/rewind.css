@@ -59,7 +59,9 @@ main.rw { max-width: none; margin: 0; padding: 0; }   /* the site's main is a pa
   background: var(--color-dark);
 }
 .has-scenes .rw-hero, .has-scenes .rw-band { --rw-top: var(--bar-h); }
-.rw-hero-text { padding: 0 1.25rem 7.5rem; max-width: 46rem; margin: 0 auto; width: 100%; }
+/* top padding: in a short window the words are taller than the room under the bar,
+   so they stay clear of it and of the PLAY / SP marks, and the hero grows */
+.rw-hero-text { padding: calc(var(--rw-top, 0px) + 4.5rem) 1.25rem 7.5rem; max-width: 46rem; margin: 0 auto; width: 100%; }
 .rw-kicker, .rw-label {
   font-family: var(--font-meta); font-weight: 700; font-size: 0.9rem;
   letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent);
@@ -260,7 +262,7 @@ html:not(.rw-js) .rw-menu-list li:first-child { background: var(--osd-ink); colo
   .rw-hero .rw-screen .rw-vid { top: 0; height: 100%; transform: none !important; }
   .rw-hero .rw-screen::after { background: linear-gradient(to top, rgba(6,9,7,1) 0%, rgba(6,9,7,0.5) 16%, rgba(6,9,7,0) 36%); }
   .rw-hero .rw-osd { top: calc(var(--rw-top, 0px) + 0.8rem); }
-  .rw-hero-text { position: relative; z-index: 2; margin-top: -2.6rem; padding-bottom: 7rem; }
+  .rw-hero-text { position: relative; z-index: 2; margin-top: -2.6rem; padding-top: 0; padding-bottom: 7rem; }
 }
 
 /* ── wider screens ── */
