@@ -157,8 +157,12 @@
     function render(g){
       var first = (g.name||'').split(/\s+/)[0].toLowerCase().replace(/[^a-z]/g,'');
       var accent = ACCENTS[hash(g.id||g.name) % ACCENTS.length];
-      var avatar = g.hero
-        ? '<img src="'+esc(g.hero)+'" alt="'+esc(g.name)+'">'
+      // A guide with no hero photo gets a portrait from their published feature. This is
+      // kept apart from g.hero on purpose: a hero switches on the feature layout below.
+      var PORTRAITS = { 'nahnah': 'media/guides/nahnah/avatar.jpg', 'aisha-k-shahid': 'media/guides/aisha-k-shahid/avatar.jpg' };
+      var pic = Object.prototype.hasOwnProperty.call(PORTRAITS, g.id) ? PORTRAITS[g.id] : null;
+      var avatar = pic
+        ? '<img src="'+pic+'" alt="'+esc(g.name)+'">'
         : esc((g.name||'?').charAt(0).toUpperCase());
 
       var meta = [];

@@ -69,6 +69,14 @@
   margin-right: calc(50% - min(50vw, 30rem));
 }
 
+/* 50vw counts the scrollbar, which pushed the page sideways on a narrow screen. */
+@media (max-width: 760px) {
+  .feature-hero {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
 figcaption {
   font-family: var(--font-meta);
   font-size: 0.9rem;
