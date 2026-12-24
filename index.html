@@ -276,7 +276,16 @@
         imageEl.innerHTML = `<img src="${meta.thumb}" alt="${meta.title}">`;
       }
       document.getElementById('hero-kicker').textContent = meta.date ? `From the Journal · ${formatDate(meta.date)}` : 'From the Journal';
-      document.getElementById('hero-headline').textContent = meta.title;
+      // A number joined to a word by a hyphen ("5-Day") stays on one line.
+      const headline = document.getElementById('hero-headline');
+      headline.textContent = '';
+      meta.title.split(/(\S*\d-\S+)/).forEach(part => {
+        if (!/\d-\S/.test(part)) { headline.append(part); return; }
+        const keep = document.createElement('span');
+        keep.style.whiteSpace = 'nowrap';
+        keep.textContent = part;
+        headline.append(keep);
+      });
       if (meta.desc) document.getElementById('hero-excerpt').textContent = meta.desc;
       const cta = document.getElementById('hero-cta');
       cta.href = meta.url;

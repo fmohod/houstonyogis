@@ -246,6 +246,11 @@ html:not(.rw-js) .rw-menu-list li:first-child { background: var(--osd-ink); colo
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
 .rw-hud[hidden] { display: none; }
+/* moved to another corner while a line of the opening words is where it usually sits;
+   in a top corner it stands in for the mark there */
+.rw-hud.rw-hud-up { bottom: auto; top: var(--rw-hud-top, calc(var(--bar-h) + 0.75rem)); }
+.rw-hud.rw-hud-right { left: auto; right: 0.75rem; }
+.rw-hud-is-up .rw-osd-play, .rw-hud-is-up-right .rw-osd-sp { visibility: hidden; }
 .rw-hud-read { margin: 0; display: flex; gap: 0.5rem; font-family: 'VT323', ui-monospace, monospace; font-size: 1.35rem; line-height: 1; letter-spacing: 0.05em; color: #F1F1E6; }
 .rw-hud-mode { color: var(--color-accent); min-width: 4.1em; }
 .rw-hud-btn {

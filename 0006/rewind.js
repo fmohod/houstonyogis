@@ -123,6 +123,7 @@
       }, 700);
     }
     lastY = y;
+    place();
 
     if (moving && !paused) {
       drift.forEach(function (v) {
@@ -134,9 +135,45 @@
       });
     }
   }
+  /* The counter sits at the bottom left. When a line of the opening words is under that
+     spot it takes the first clear corner instead (top left, bottom right, top right), and
+     comes back once the words have passed. In a top corner it stands in for the mark there. */
+  var words = Array.prototype.slice.call(document.querySelectorAll('.rw-hero-text > *'));
+  function place() {
+    if (!hud || hud.hidden) return;
+    var gap = 12, w = hud.offsetWidth, h = hud.offsetHeight;
+    var vh = window.innerHeight, vw = root.clientWidth;
+    var bar = mast ? Math.max(0, mast.getBoundingClientRect().bottom) : 0;
+    var lines = [];
+    words.forEach(function (el) {
+      var box = el.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > vh) return;
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      lines.push.apply(lines, range.getClientRects());
+    });
+    function clear(left, top) {
+      return !lines.some(function (r) {
+        return r.width > 0 && r.left < left + w && r.right > left && r.top < top + h && r.bottom > top;
+      });
+    }
+    var low = vh - gap - h, high = bar + gap, far = vw - gap - w;
+    var up = false, right = false;
+    if (!clear(gap, low)) {
+      if (clear(gap, high)) { up = true; }
+      else if (clear(far, low)) { right = true; }
+      else if (clear(far, high)) { up = true; right = true; }
+    }
+    hud.style.setProperty('--rw-hud-top', high + 'px');
+    hud.classList.toggle('rw-hud-up', up);
+    hud.classList.toggle('rw-hud-right', right);
+    root.classList.toggle('rw-hud-is-up', up && !right);
+    root.classList.toggle('rw-hud-is-up-right', up && right);
+  }
   function ask() { if (!ticking) { ticking = true; window.requestAnimationFrame(frame); } }
   window.addEventListener('scroll', ask, { passive: true });
   window.addEventListener('resize', ask);
+  window.addEventListener('load', ask);
 
   if (hud) {
     hud.hidden = false;
