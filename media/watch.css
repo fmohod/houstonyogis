@@ -270,12 +270,14 @@ a.sv-card:hover, a.sv-card:focus-visible { transform: scale(1.07); z-index: 5; b
 .sv-footer-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 900px; margin: 0 auto; padding: 56px 24px 34px; text-align: center; }
 .sv-footer-word { font: italic 500 1.3rem/1 var(--font-display); }
 .sv-footer-mission { max-width: 460px; margin: 0; font: italic 400 0.92rem/1.65 var(--font-body); color: var(--ink-dim); }
-.sv-footer-links { display: flex; gap: 24px; font: 500 0.74rem/1 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; }
-.sv-footer-links a { color: var(--ink-soft); text-decoration: none; }
+/* Footer links are 16px and 44px tall, so a thumb can press one. */
+.sv-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; font: 500 1rem/1.2 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; }
+.sv-footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); text-decoration: none; }
 .sv-footer-links a:hover { color: var(--ink); }
 .sv-footer-legal { margin: 0; font: 500 0.68rem/1.4 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-dim); }
-.sv-footer-net { width: 100%; margin: 8px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font: 500 0.72rem/1.4 var(--font-ui); color: var(--ink-dim); }
-.sv-footer-net a { color: var(--ink-soft); }
+.sv-footer-net { width: 100%; margin: 8px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font: 500 1rem/1.4 var(--font-ui); color: var(--ink-dim); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 26px; }
+.sv-footer-net span { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 0.35em; }
+.sv-footer-net a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); }
 
 
 /* ── THE PLAIN VERSION (scripts off, or the data would not load) ── */

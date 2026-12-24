@@ -605,17 +605,20 @@ main { max-width: 1160px; margin: 0 auto; padding: 0 24px 100px; }
 .footer-wordmark { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.3rem; color: var(--color-primary); }
 .footer-mission { font-family: var(--font-body); font-size: 0.88rem; font-style: italic; color: rgba(247,243,236,0.7); max-width: 460px; line-height: 1.65; }
 
-.footer-links { display: flex; gap: 24px; font-family: var(--font-meta); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 6px 0; }
-.footer-links a { color: rgba(247,243,236,0.75); }
+/* Footer links are 16px and 44px tall, so a thumb can press one. */
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; font-family: var(--font-meta); font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; margin: 6px 0; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(247,243,236,0.75); }
 .footer-links a:hover { color: var(--color-primary); }
 
 .footer-legal { font-family: var(--font-meta); font-size: 0.62rem; letter-spacing: 0.08em; color: rgba(247,243,236,0.62); text-transform: uppercase; }
 .footer-network {
-  font-family: var(--font-meta); font-size: 0.68rem; letter-spacing: 0.04em; color: rgba(247,243,236,0.55);
+  font-family: var(--font-meta); font-size: 1rem; letter-spacing: 0.02em; color: rgba(247,243,236,0.62);
   padding-top: 14px; border-top: 1px solid rgba(247,243,236,0.12); margin-top: 8px; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 26px;
 }
-.footer-network a { color: var(--color-secondary); border-bottom: 1px dotted var(--color-secondary); }
-.footer-network a:hover { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+.footer-network span { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 0.35em; }
+.footer-network a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-secondary); text-decoration: underline dotted; text-underline-offset: 4px; }
+.footer-network a:hover { color: var(--color-primary); }
 
 
 /* ── RESPONSIVE ───────────────────────────────────────────── */
