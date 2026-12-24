@@ -87,7 +87,7 @@
 
         <div>
           <label for="website">Website</label>
-          <input type="url" name="website" id="website" placeholder="https://">
+          <input type="text" inputmode="url" autocapitalize="none" spellcheck="false" name="website" id="website" placeholder="yourwebsite.com">
         </div>
 
         <div>
@@ -166,14 +166,18 @@
       }
     }
 
-    // A business is asked about the business, told the price of an ad, and not
-    // asked for availability. Every other choice gets the form as it was.
+    // A business is asked for its ad, told the price of one, and not asked for
+    // availability. Every other choice gets the form as it was.
     const roleField = document.getElementById('role');
     const availabilityField = document.getElementById('availability');
     function fitFormToRole() {
       const isBusiness = roleField.value === 'Business / Vendor';
       document.getElementById('reg-ad-line').hidden = !isBusiness;
-      document.getElementById('bio-label').textContent = isBusiness ? 'Tell Us About Your Business' : 'Tell Us About You';
+      document.getElementById('bio-label').textContent = isBusiness ? 'Your ad' : 'Tell Us About You';
+      document.getElementById('bio').placeholder = isBusiness
+        ? 'The words, the link, and the day you want it to start. You can send a picture later.'
+        : "A short bio, or what you're hoping to do with Houston Yogis";
+      document.getElementById('reg-submit-label').textContent = isBusiness ? 'Send' : 'Submit';
       document.getElementById('availability-row').hidden = isBusiness;
       availabilityField.disabled = isBusiness;  // a hidden box is neither checked nor sent
     }
