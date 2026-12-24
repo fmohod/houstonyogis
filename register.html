@@ -63,6 +63,8 @@
           </select>
         </div>
 
+        <p id="reg-ad-line" style="font-family: var(--font-body); font-size: 0.95rem; color: var(--color-text-soft); margin: 0;" hidden>One labeled ad on this site is $25 for 30 days.</p>
+
         <div>
           <label for="name">Name</label>
           <input type="text" name="name" id="name" required>
@@ -99,11 +101,11 @@
         </div>
 
         <div>
-          <label for="bio">Tell Us About You</label>
+          <label for="bio" id="bio-label">Tell Us About You</label>
           <textarea name="bio" id="bio" placeholder="A short bio, or what you're hoping to do with Houston Yogis"></textarea>
         </div>
 
-        <div>
+        <div id="availability-row">
           <label for="availability">Availability</label>
           <input type="text" name="availability" id="availability" placeholder="Days/times that generally work">
         </div>
@@ -163,6 +165,20 @@
         if (opt.value === r.label) { opt.selected = true; break; }
       }
     }
+
+    // A business is asked about the business, told the price of an ad, and not
+    // asked for availability. Every other choice gets the form as it was.
+    const roleField = document.getElementById('role');
+    const availabilityField = document.getElementById('availability');
+    function fitFormToRole() {
+      const isBusiness = roleField.value === 'Business / Vendor';
+      document.getElementById('reg-ad-line').hidden = !isBusiness;
+      document.getElementById('bio-label').textContent = isBusiness ? 'Tell Us About Your Business' : 'Tell Us About You';
+      document.getElementById('availability-row').hidden = isBusiness;
+      availabilityField.disabled = isBusiness;  // a hidden box is neither checked nor sent
+    }
+    roleField.addEventListener('change', fitFormToRole);
+    fitFormToRole();
 
     // ── Submission handling ──
     const form = document.getElementById('register-form');

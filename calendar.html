@@ -28,6 +28,9 @@
     /* The event a link pointed at (calendar.html#<id>): a steady mark, no flash. */
     .list-item.is-linked { box-shadow: inset 3px 0 0 var(--color-accent); padding-left: 16px; padding-right: 16px; background: rgba(231,176,122,0.07); }
     .list-item:focus { outline: none; }
+    /* The sign-up link on a listing is a button, tall enough to tap. */
+    .list-register { margin-top: 14px; }
+    .list-register .cta-button { min-height: 44px; }
   </style>
 </head>
 <body>
@@ -185,7 +188,7 @@
                     (notes.length ? '<p>' + notes.join(' ') + '</p>' : '') +
                     (page ? '<p><a href="' + esc(page.href) + '">' + esc(page.label) + ' &rarr;</a></p>' : '') +
                     (e.registration_url && !cancelled
-                      ? '<p><a href="' + esc(e.registration_url) + '">Register</a></p>'
+                      ? '<p class="list-register"><a class="cta-button solid" href="' + esc(e.registration_url) + '">Register</a></p>'
                       : (e.instructor_url && !cancelled
                         /* No ticket link for this class. Send the reader to the
                            best page we hold for the teacher rather than nowhere
