@@ -14,8 +14,9 @@ Cadenza Arthouse (minus the game-layer metadata, which doesn't apply here).
     photo2.jpg
 ```
 
-The homepage and `articles/index.html` **auto-discover** the folder via the
-GitHub Contents API. You don't register new articles anywhere by hand.
+The homepage and the Journal read the story list from the site's own
+`sitemap.xml`: **a story shows only once it is in `sitemap.xml`.** Add its
+`<url>` line (`https://houstonyogis.net/NNNN/`) in the same push as the folder.
 
 ## 2. The `<head>` template (copy, paste, fill the `{{...}}`)
 
@@ -132,6 +133,7 @@ having: it is the one a reader is owed and the one an inference would never prod
 ## 4. Pre-publish checklist
 
 - [ ] Folder is the next sequential 4-digit number.
+- [ ] `sitemap.xml` has the story's `<url>` line; without it the homepage and the Journal do not show the story.
 - [ ] `article-id` matches the folder number.
 - [ ] `cadenza:type-of-work` set deliberately -- and `sponsored` if it is.
 - [ ] `thumb.jpg` (or `.png`) present; photos in `images/`.

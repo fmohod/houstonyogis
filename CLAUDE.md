@@ -35,9 +35,12 @@ working on Houston Yogis.
   since Build 2) degraded gracefully ("No stories published yet"), and they
   still do if the folders are ever empty.
 - The homepage, `articles/index.html`, and any future article page all read
-  folder/article metadata **at runtime** via the GitHub Contents API
-  (`GITHUB_USER` / `GITHUB_REPO` consts at the top of each page's `<script>`).
-  Update those two consts if the repo is ever renamed or transferred.
+  the story list **at runtime** from the site's own `/sitemap.xml` (every
+  four-digit story address in it, newest number first), then each story's own
+  page for its title, description and date. Until 2026-12-24 the list came from
+  the GitHub Contents API, asked from each reader's browser; GitHub rations
+  that per internet connection, so a busy shared connection could be left with
+  no stories. A story shows only once it is in `sitemap.xml`.
 - All site-specific styling lives in `:root` CSS custom properties at the top
   of `style.css` (`--color-primary`, `--color-secondary`, `--color-accent`,
   `--color-bg`, `--color-dark`, `--color-text`). Re-skinning the palette is a
@@ -70,11 +73,11 @@ Concretely, as of Build 2:
   once the new nav is confirmed working.
 - The homepage hero is **dynamic, not curated**: it always shows the thumb,
   title, and description of whichever numbered article folder was published
-  most recently (same GitHub API fetch the card grid uses — see `index.html`
+  most recently (same story list the card grid uses — see `index.html`
   `populateHero()`). There is no separate "hero image" asset to manage. Until
   the first article folder exists, it shows a soft gradient placeholder.
-- The backend/fetch logic (`getArticleFolders`, `getArticleMeta`,
-  `GITHUB_USER`/`GITHUB_REPO` consts) is unchanged from Build 1 on purpose —
+- The backend/fetch logic (`getArticleFolders`, `getArticleMeta`) is
+  unchanged from Build 1 on purpose, apart from where the list comes from —
   only the rendering functions and CSS changed. Keep it that way: the
   fetch/render split is what makes "redesign the skin, freeze the backend"
   possible.
@@ -252,7 +255,8 @@ Cadenza Arthouse-specific and out of scope for this repo unless explicitly reque
 
 `sitemap.xml` lists final addresses only. The host answers `/calendar.html` with a 308 to `/calendar`, so the
 sitemap names `/calendar`, never the `.html` form; folders end in a slash (`/0003/`, `/journal/`, `/media/`). A new
-article adds its `<url>` in the same push, with `lastmod` the date of its last real change. `.assetsignore` keeps the
+article adds its `<url>` in the same push, with `lastmod` the date of its last real change; the homepage and the
+Journal build their story lists from those lines, so a story without one does not show. `.assetsignore` keeps the
 `.md` files and other checkout files off the site where the Worker serves the repo root.
 
 ## Studios and venues (2026-11-27)

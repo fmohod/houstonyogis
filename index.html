@@ -180,18 +180,18 @@
        Only the rendering (renderCard, hero population) changed.
   ═══════════════════════════════════════════════════════ -->
   <script>
-    const GITHUB_USER = 'fmohod';
-    const GITHUB_REPO = 'houstonyogis';
     const BASE_URL   = 'https://houstonyogis.net';
-    const API_BASE   = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/`;
 
+    // The story list comes from this site's own sitemap.xml: every four-digit story address in it, newest number
+    // first. (It used to be asked of GitHub from each reader's browser, which GitHub rations per connection.)
+    // A story shows here only once it has its line in sitemap.xml.
     async function getArticleFolders() {
-      const res = await fetch(API_BASE);
-      if (!res.ok) throw new Error('GitHub API fetch failed');
-      const contents = await res.json();
-      return contents
-        .filter(f => f.type === 'dir' && /^\d{4}$/.test(f.name))
-        .sort((a, b) => b.name.localeCompare(a.name));
+      const res = await fetch('/sitemap.xml', { cache: 'no-cache' });
+      if (!res.ok) throw new Error('sitemap.xml did not load: ' + res.status);
+      const names = new Set();
+      for (const m of (await res.text()).matchAll(/<loc>\s*https?:\/\/[^\/<]+\/(\d{4})\/?\s*<\/loc>/g)) names.add(m[1]);
+      if (names.size === 0) throw new Error('sitemap.xml lists no stories');
+      return [...names].sort((a, b) => b.localeCompare(a)).map(name => ({ name }));
     }
 
     async function getArticleMeta(folder) {
@@ -288,8 +288,7 @@
       } catch (err) {
         grid.innerHTML = `
           <div class="error-state">
-            <p>&#9888; Could not load stories.</p>
-            <p class="error-detail">Make sure GITHUB_USER and GITHUB_REPO are set correctly in index.html, and that GitHub Pages is enabled on your repo.</p>
+            <p>The stories didn&rsquo;t load. <a href="/journal/">Read the Journal</a>.</p>
           </div>`;
         console.error(err);
       }
