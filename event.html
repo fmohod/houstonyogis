@@ -125,18 +125,8 @@
       return d < today;
     }
     /* Free-to-reserve ONLY when the record says so: explicit free/rsvp, or a
-     * donation class (entry is free, giving is optional).
-     *
-     * This used to end `return !e.cost` -- deriving "free" from a blank price.
-     * EVENT_LIFECYCLE.md 4 forbids exactly that: admission classifies entry,
-     * cost carries the amount, "neither derives from the other", and an absent
-     * admission "means unknown and is never assumed" because "an icon guessed
-     * from a blank is a lie in a smaller typeface". Nothing live had reached
-     * this branch, so the bug was invisible until six screenshot-ingested
-     * events published at once with no admission and no cost -- and the page
-     * offered a free Houston Yogis reservation for a $30 floating sound bath
-     * and two paid tufting workshops that take bookings on the teacher's own
-     * platform. A reservation we cannot honour is worse than no button. */
+     * donation class (entry is free, giving is optional). A blank price is
+     * not "free": admission that is absent means unknown, never assumed. */
     function isFree(e) {
       var a = (e.admission || '').toLowerCase();
       return a === 'free' || a === 'rsvp' || a === 'donation';

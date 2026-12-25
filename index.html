@@ -192,8 +192,7 @@
     const BASE_URL   = 'https://houstonyogis.net';
 
     // The story list comes from this site's own sitemap.xml: every four-digit story address in it, newest number
-    // first. (It used to be asked of GitHub from each reader's browser, which GitHub rations per connection.)
-    // A story shows here only once it has its line in sitemap.xml.
+    // first. A story shows here only once it has its line in sitemap.xml.
     async function getArticleFolders() {
       const res = await fetch('/sitemap.xml', { cache: 'no-cache' });
       if (!res.ok) throw new Error('sitemap.xml did not load: ' + res.status);
