@@ -192,13 +192,8 @@
                'See the <a href="calendar.html">calendar</a> for how to join.</p></div>';
       } else if (e.instructor_url) {
         /* No ticket page for THIS class, but we hold a page for the teacher.
-           Send the reader there rather than telling them something untrue
-           (owner ruling 2026-08-26; calendar.html already does this in the
-           list view and this page was the dead end it left behind). Worded so
-           it never reads as a booking link, because it is not one -- the
-           previous copy here claimed "tickets aren't open online yet", which
-           was flatly wrong for classes selling on the teacher's own platform
-           right now. */
+           Send the reader there, as calendar.html does in the list view.
+           Worded so it never reads as a booking link, because it is not one. */
         body = '<div class="reserve"><h2>Booked through the teacher</h2>' +
                '<p class="sub">This class doesn&rsquo;t take reservations here. ' +
                'Dates and bookings are announced on ' +
