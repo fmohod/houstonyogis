@@ -180,3 +180,27 @@ figcaption {
   margin-right: auto;
   max-width: 30rem;
 }
+
+/* The box that ends a story: one more story to read. */
+.story-next {
+  margin-top: 3rem;
+  padding-top: 1.4rem;
+  border-top: 3px solid var(--color-secondary);
+}
+.story-next p { margin: 0; }
+.story-next .story-next-label {
+  font-family: var(--font-meta);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.story-next .story-next-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  margin-top: 0.5rem;
+}
+.story-next a { color: var(--color-primary); text-decoration: none; }
+.story-next a:hover, .story-next a:focus-visible { color: var(--color-accent); text-decoration: underline; text-underline-offset: 4px; }

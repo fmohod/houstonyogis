@@ -339,6 +339,13 @@ main { max-width: 1160px; margin: 0 auto; padding: 0 24px 100px; }
 /* ── EXPLORE TILES (Calendar / Guides / Places) ──────────── */
 .explore-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 @media (max-width: 800px) { .explore-grid { grid-template-columns: 1fr; } }
+/* Two cards in the row: each takes half the width and is wider than it is tall. */
+.explore-grid.two-up { grid-template-columns: repeat(2, 1fr); }
+.explore-grid.two-up .explore-tile { aspect-ratio: 4 / 3; }
+@media (max-width: 800px) {
+  .explore-grid.two-up { grid-template-columns: 1fr; }
+  .explore-grid.two-up .explore-tile { aspect-ratio: 3 / 4; }
+}
 
 .explore-tile { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; }
 .explore-tile .tile-wash {

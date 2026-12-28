@@ -36,17 +36,58 @@
     <div class="journal-header">
       <p class="section-kicker">The Journal</p>
       <h2 class="section-heading" style="margin-bottom:0;">Every Story</h2>
-      <p class="journal-subtitle" id="journal-subtitle">Loading&hellip;</p>
+      <p class="journal-subtitle" id="journal-subtitle">3 stories published</p>
     </div>
 
     <div class="search-bar">
       <input type="text" id="search-input" placeholder="Search the journal&hellip;" autocomplete="off">
     </div>
 
+    <!-- Every story, written here so the list is in the page before any script runs;
+         the script below redraws it only when the list has changed. -->
     <div class="article-list" id="article-list">
-      <div class="list-skeleton"></div>
-      <div class="list-skeleton"></div>
-      <div class="list-skeleton"></div>
+        <a href="https://houstonyogis.net/0006/" class="list-item">
+          <div class="list-body">
+            <h3>Coming soon: The 5-Day Rewind with Korie Richardson</h3>
+            <p>Five short sessions of breath, movement and stillness with Korie Richardson, one a day. A private video series, coming soon to Houston Yogis.</p>
+          </div>
+          <div class="list-right">Dec 22, 2026</div>
+        </a>
+        <a href="https://houstonyogis.net/0005/" class="list-item">
+          <div class="list-body">
+            <h3>Winter camps</h3>
+            <p>The Silent Nights Meditation, now in its 13th year, makes room for anyone carrying grief into the holidays. This year at the Rothko Chapel, a Karankawa medicine keeper explained why his people go to the water when the nights grow long.</p>
+          </div>
+          <div class="list-right">Dec 21, 2026</div>
+        </a>
+        <a href="https://houstonyogis.net/0004/" class="list-item">
+          <div class="list-body">
+            <h3>Coming soon: Farida Meguid of The Yoga Institute</h3>
+            <p>She has taught yoga in Houston since 2001 and directs The Yoga Institute at the Institute for Spirituality and Health. A first look before our full feature.</p>
+          </div>
+          <div class="list-right">Dec 8, 2026</div>
+        </a>
+        <a href="https://houstonyogis.net/0003/" class="list-item">
+          <div class="list-body">
+            <h3>Aisha K. Shahid says you&rsquo;re right on time</h3>
+            <p>For six years she has taught Sunday mornings in Third Ward's oldest park, and in between she learned to hold people in water. A profile of a practice built around the breath.</p>
+          </div>
+          <div class="list-right">Nov 15, 2026</div>
+        </a>
+        <a href="https://houstonyogis.net/0002/" class="list-item">
+          <div class="list-body">
+            <h3>Stay for the tea: Nahnah and Interim Flows</h3>
+            <p>She grew up in South Park, left the military in 2022, and now runs Interim Flows: park yoga, sound baths and tea circles that ask Houston to stay after class.</p>
+          </div>
+          <div class="list-right">Nov 15, 2026</div>
+        </a>
+        <a href="https://houstonyogis.net/0001/" class="list-item">
+          <div class="list-body">
+            <h3>Coming to Houston Yogis</h3>
+            <p>What is on the way to Houston Yogis: new films, new teachers, dance and sound sessions, and new places to practice.</p>
+          </div>
+          <div class="list-right">Oct 28, 2026</div>
+        </a>
     </div>
   </main>
 
@@ -67,6 +108,15 @@
     const BASE_URL = 'https://houstonyogis.net';
 
     let allArticles = [];
+    // The stories as the page was served, read back from the written list, so search works on them
+    // when the newer list cannot be fetched.
+    const servedArticles = [...document.querySelectorAll('#article-list a.list-item')].map(a => ({
+      url:   a.getAttribute('href'),
+      title: a.querySelector('h3')?.innerHTML || '',
+      desc:  a.querySelector('p')?.innerHTML || '',
+      shown: a.querySelector('.list-right')?.textContent || '',
+    }));
+    allArticles = servedArticles;
 
     // The story list comes from this site's own sitemap.xml: every four-digit story address in it, newest number
     // first. (It used to be asked of GitHub from each reader's browser, which GitHub rations per connection.)
@@ -84,6 +134,7 @@
       const url = `${BASE_URL}/${folder}/`;
       try {
         const res  = await fetch(url);
+        if (!res.ok) throw new Error(url + ' answered ' + res.status);
         const html = await res.text();
         const doc  = new DOMParser().parseFromString(html, 'text/html');
 
@@ -97,7 +148,7 @@
 
         return { folder, title, desc, date, url };
       } catch {
-        return { folder, title: `Article ${folder}`, desc: '', date: '', url: `${BASE_URL}/${folder}/` };
+        return { folder, title: `Article ${folder}`, desc: '', date: '', url: `${BASE_URL}/${folder}/`, failed: true };
       }
     }
 
@@ -115,13 +166,22 @@
         list.innerHTML = `<div class="no-results">No stories published yet &mdash; check back soon.</div>`;
         return;
       }
+      // The list already shows exactly these stories in this order: leave it alone, so nothing is redrawn.
+      const flat  = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+      const plain = s => flat(Object.assign(document.createElement('i'), { innerHTML: s || '' }));
+      const shown = [...list.children];
+      if (shown.length === articles.length && articles.every((a, i) =>
+            shown[i].matches('a.list-item') && shown[i].getAttribute('href') === a.url
+            && flat(shown[i].querySelector('h3')) === plain(a.title)
+            && flat(shown[i].querySelector('p')) === plain(a.desc)
+            && flat(shown[i].querySelector('.list-right')) === (a.shown || (a.date ? formatDate(a.date) : a.folder)))) return;
       list.innerHTML = articles.map((a) => `
         <a href="${a.url}" class="list-item">
           <div class="list-body">
             <h3>${a.title}</h3>
             ${a.desc ? `<p>${a.desc}</p>` : ''}
           </div>
-          <div class="list-right">${a.date ? formatDate(a.date) : a.folder}</div>
+          <div class="list-right">${a.shown || (a.date ? formatDate(a.date) : a.folder)}</div>
         </a>
       `).join('');
     }
@@ -138,8 +198,9 @@
       const list = document.getElementById('article-list');
       try {
         const folders = await getArticleFolders();
-        document.getElementById('journal-subtitle').textContent =
-          `${folders.length} ${folders.length === 1 ? 'story' : 'stories'} published`;
+        const subtitle = document.getElementById('journal-subtitle');
+        // With stories already written in the page, draw once at the end instead of batch by batch.
+        const written = !!list.querySelector('a.list-item');
 
         if (folders.length === 0) {
           list.innerHTML = `<div class="no-results">No stories published yet &mdash; check back soon.</div>`;
@@ -151,13 +212,24 @@
           const batch   = folders.slice(i, i + 5);
           const results = await Promise.all(batch.map(f => getArticleMeta(f.name)));
           metas.push(...results);
-          allArticles = metas;
-          renderList(metas);
+          if (!written) { allArticles = metas; renderList(metas); }
         }
+        // A story that did not load has only stand-in details. With stories already written in the page,
+        // keep the list and the count as they were served; search then looks through the written list.
+        if (written && metas.some(m => m.failed)) { allArticles = servedArticles; return; }
+        // The count is of finished stories. A preview ("Coming soon: ...", "Coming to ...") is listed but not counted.
+        const finished = metas.filter(m => !/^\s*Coming (soon|to)\b/i.test(m.title)).length;
+        const count    = `${finished} ${finished === 1 ? 'story' : 'stories'} published`;
+        if (subtitle.textContent !== count) subtitle.textContent = count;
+        allArticles = metas;
         allArticles.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
         renderList(allArticles);
       } catch (err) {
-        list.innerHTML = `<div class="error-state"><p>The stories didn&rsquo;t load. Please refresh the page.</p></div>`;
+        // The stories written in the page stay when the newer list cannot be fetched.
+        allArticles = servedArticles;
+        // Without the list, the search box has nothing new to look through: put it away.
+        document.querySelector('.search-bar').hidden = true;
+        if (!list.querySelector('a.list-item')) list.innerHTML = `<div class="error-state"><p>The stories didn&rsquo;t load. Please refresh the page.</p></div>`;
         console.error(err);
       }
     }
